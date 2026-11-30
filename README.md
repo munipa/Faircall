@@ -5,7 +5,7 @@ CPE 595 · Applied Machine Learning · Akhil Munipalli, Hugh O'Donnell, Soham Pa
 
 ## Results
 
-**Data.** Taken pitches (called strikes and balls) from Statcast via pybaseball, with each game's home-plate umpire from the MLB Stats API. Seasons 2021–2026 are downloaded (2,218,983 taken pitches); the baseline models below use 2024 and 2025.
+**Data.** Taken pitches (called strikes and balls) from Statcast via pybaseball, with each game's home-plate umpire from the MLB Stats API. Seasons 2017–2026 are downloaded (3,501,690 taken pitches); the baseline models below use 2024 and 2025.
 
 **Held-out test: trained on 2024 (366,873 pitches), tested on 2025 (368,845 pitches).**
 
