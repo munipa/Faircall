@@ -21,12 +21,13 @@ def client(tmp_path, monkeypatch):
                       "extra_high": [1.8, -0.2]}).to_csv(tmp_path / f"umpire_leaderboard_{season}.csv", index=False)
     pd.DataFrame({"season": [2024, 2025], "accuracy": [0.92, 0.93], "missed_per_game": [11.0, 10.5],
                   "close_accuracy": [0.72, 0.73]}).to_csv(tmp_path / "trends.csv", index=False)
+    from analysis.challenge_advisor import features
+    cols = list(features(*[pd.Series([v]) for v in ["strike", "top", 0, 0, "Fastball", 0, 0, 0]]).columns)
+    coefs = {c: 0.0 for c in cols}
+    coefs["umpire_edge_misses"] = 0.5
     (tmp_path / "challenge_advisor_2026.json").write_text(json.dumps({
-        "overturn_rate": 0.54, "features": ["wrong_side_in", "strike_call", "two_strikes",
-                                             "three_balls", "by_catcher", "by_pitcher"],
-        "intercept": 0.0, "coefficients": {"wrong_side_in": 3.0, "strike_call": 0.0,
-                                           "two_strikes": 0.0, "three_balls": 0.0,
-                                           "by_catcher": 0.0, "by_pitcher": 0.0}}))
+        "wrong_rate": 0.4, "challenge_win_rate": 0.54, "features": cols, "intercept": -0.5,
+        "coefficients": coefs, "umpires": {"7": {"name": "Ump A", "edges": {"inside": 4.0}, "lean": 1.0}}}))
     monkeypatch.setenv("FAIRCALL_REPORTS", str(tmp_path))
     return TestClient(app)
 
@@ -43,10 +44,12 @@ def test_seasons_leaderboard_and_umpire_history(client):
 def test_trends_framing_and_advisor(client):
     assert client.get("/api/trends").json()[-1]["season"] == 2025
     assert client.get("/api/framing/2025").status_code == 404     # not built yet
-    wrong = client.get("/api/challenge/predict", params={"wrong_side_in": 1.5, "call": "strike"}).json()
-    right = client.get("/api/challenge/predict", params={"wrong_side_in": -1.5, "call": "strike"}).json()
-    assert wrong["recommend"] and not right["recommend"] and wrong["probability"] > 0.9
-    assert client.get("/api/challenge/predict", params={"wrong_side_in": 1, "call": "x"}).status_code == 422
+    base = client.get("/api/challenge/predict", params={"call": "strike", "region": "inside"}).json()
+    ump = client.get("/api/challenge/predict", params={"call": "strike", "region": "inside", "umpire_id": 7}).json()
+    assert ump["probability"] > base["probability"]
+    assert base["compared"] == "average" and ump["compared"] == "better"
+    assert client.get("/api/challenge/umpires").json() == [{"umpire_id": 7, "umpire": "Ump A"}]
+    assert client.get("/api/challenge/predict", params={"call": "x", "region": "top"}).status_code == 422
 
 
 def test_figures_are_served_only_by_name(client, tmp_path):

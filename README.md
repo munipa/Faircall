@@ -99,11 +99,20 @@ python -m analysis.bias --season 2025 --catcher-names
 ```
 
 ## Challenge advisor
-How likely an ABS challenge is to be overturned, which misses teams left unchallenged,
-and a saved model for the app:
+Should a player challenge a close call? The advisor uses only what a player knows in the moment:
+the call, which edge the pitch was near (not which side of the line), the count, the pitch type,
+and 2025 scouting on the umpire and catcher. It is trained on close 2026 pitches (within 3 inches
+of the zone edge, either side) and checked with 5-fold cross-validation grouped by game:
 ```bash
 python -m analysis.challenge_advisor --season 2026
 ```
+- 115,368 close pitches; 20.2% were called wrong.
+- Advisor AUC 0.561 (logistic regression), 0.573 with XGBoost on the same inputs. In-the-moment
+  clues only nudge the odds: the advisor's estimates range from about 15% to 30%.
+- Players won 54.0% of 9,894 challenges on close pitches, far above the 20.2% base rate, so what
+  players see (the pitch itself, the catcher's reaction) matters more than count, umpire or pitch type.
+- On the website the advisor says whether a call has better, worse or about the same odds as a
+  typical close call, rather than a yes/no.
 
 ## Figures
 Presentation graphs in FairCall's colors: the real strike zone vs the rulebook (and by count),

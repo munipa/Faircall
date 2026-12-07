@@ -98,28 +98,30 @@
 
   <section id="framing">
     <div class="eyebrow">Catchers</div>
-    <h2>Catcher framing</h2>
-    <p class="muted">Extra strikes per 100 taken pitches a catcher receives, beyond what location explains.</p>
+    <h2>Catcher framing, <span id="framingYear"></span></h2>
+    <p class="muted">Extra strikes per 100 taken pitches a catcher receives in that season, beyond what location explains. Top 8 and bottom 5 catchers with at least 1,500 taken pitches.</p>
+    <div class="controls"><select id="framingSeason" aria-label="Catcher framing season"></select></div>
     <div class="card scroll"><table id="frameTable"><thead></thead><tbody></tbody></table></div>
   </section>
 
   <section id="advisor">
     <div class="eyebrow">ABS, 2026</div>
     <h2>Challenge advisor</h2>
-    <p class="muted">How likely a challenge is to be overturned, learned from real 2026 ABS challenges. Location comes from pitch tracking, which players can't see in the moment.</p>
+    <p class="muted">A close call just happened. Should you challenge? The advisor uses only what you'd know in the moment: the call, roughly where the pitch was, the count, the pitch type and the umpire's track record from last season. It doesn't know which side of the line the pitch landed.</p>
     <div class="grid2">
       <div class="card">
-        <div class="field"><label>The call</label>
-          <select id="call"><option value="strike">Called strike</option><option value="ball">Called ball</option></select></div>
-        <div class="field"><label for="dist">Where the pitch was: <span id="distLabel"></span></label>
-          <input type="range" id="dist" min="-4" max="4" step="0.25" value="0.5"></div>
         <div class="controls">
-          <div><label>Balls</label><select id="balls"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
-          <div><label>Strikes</label><select id="strikes"><option>0</option><option>1</option><option>2</option></select></div>
-          <div><label>Who challenges</label><select id="who"><option>batter</option><option>catcher</option><option>pitcher</option></select></div>
+          <div><label for="call">The call</label><select id="call"><option value="strike">Called strike</option><option value="ball">Called ball</option></select></div>
+          <div><label for="region">Close to which edge</label><select id="region"><option value="outside">Outside</option><option value="inside">Inside</option><option value="top">High</option><option value="bottom">Low</option></select></div>
         </div>
+        <div class="controls">
+          <div><label for="balls">Balls</label><select id="balls"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
+          <div><label for="strikes">Strikes</label><select id="strikes"><option>0</option><option>1</option><option>2</option></select></div>
+          <div><label for="pitch">Pitch</label><select id="pitch"><option>Fastball</option><option>Breaking ball</option><option>Offspeed</option></select></div>
+        </div>
+        <div class="field"><label for="ump">Umpire</label><select id="ump"><option value="">Average umpire</option></select></div>
       </div>
-      <div class="card"><div class="muted">Chance of an overturn</div><div class="big" id="prob">–</div><div id="rec" style="margin-top:12px"></div><p class="muted" id="league"></p></div>
+      <div class="card"><div class="muted">Chance the call is wrong (a challenge wins)</div><div class="big" id="prob">–</div><div id="rec" style="margin-top:12px"></div><p class="muted" id="league"></p></div>
     </div>
   </section>
 </main>
@@ -136,13 +138,21 @@ async function fetchJson(url) {
   if (!(url in cache)) cache[url] = fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
   return cache[url];
 }
+// Mirrors analysis/challenge_advisor.py features().
 function predictLocal(m, q) {
-  const x = { wrong_side_in: Math.max(-6, Math.min(6, +q.get('wrong_side_in'))), strike_call: +(q.get('call') === 'strike'),
-    two_strikes: +(q.get('strikes') === '2'), three_balls: +(q.get('balls') === '3'),
-    by_catcher: +(q.get('challenger') === 'catcher'), by_pitcher: +(q.get('challenger') === 'pitcher') };
-  const z = m.features.reduce((s, f) => s + m.coefficients[f] * x[f], m.intercept);
+  const call = q.get('call'), region = q.get('region'), balls = +q.get('balls'), strikes = +q.get('strikes');
+  const pitch = q.get('pitch') || 'Fastball', ump = (m.umpires || {})[q.get('umpire_id')] || {};
+  const s = +(call === 'strike'), b = 1 - s, sign = 2 * s - 1;
+  const two = +(strikes === 2), three = +(balls === 3), ahead = +(balls > strikes);
+  const x = { strike_two_strikes: s * two, strike_three_balls: s * three, strike_batter_ahead: s * ahead,
+    ball_two_strikes: b * two, ball_three_balls: b * three, ball_batter_ahead: b * ahead,
+    first_pitch: +(balls === 0 && strikes === 0), breaking_ball: +(pitch === 'Breaking ball'), offspeed: +(pitch === 'Offspeed'),
+    umpire_edge_misses: (ump.edges || {})[region] || 0, umpire_lean: sign * (ump.lean || 0), catcher_framing: 0 };
+  ['strike', 'ball'].forEach((c) => ['top', 'bottom', 'inside', 'outside'].forEach((r) => { x[`${c}_${r}`] = +(call === c && region === r); }));
+  const z = m.features.reduce((acc, f) => acc + m.coefficients[f] * x[f], m.intercept);
   const p = 1 / (1 + Math.exp(-z));
-  return { probability: p, recommend: p >= 0.5, league_overturn_rate: m.overturn_rate };
+  const r = m.wrong_rate; const compared = p > r * 1.1 ? 'better' : p < r * 0.9 ? 'worse' : 'average';
+  return { probability: p, compared, wrong_rate: r, challenge_win_rate: m.challenge_win_rate };
 }
 async function get(url) {
   if (!STATIC) { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); }
@@ -153,7 +163,11 @@ async function get(url) {
     case 'trends': return fetchJson('data/trends.json');
     case 'framing': return fetchJson(`data/framing_${parts[2]}.json`);
     case 'umpires': { const all = await fetchJson('data/umpires.json'); if (!all[parts[2]]) throw new Error('umpire'); return all[parts[2]]; }
-    case 'challenge': return predictLocal(await fetchJson('data/advisor.json'), new URLSearchParams(query));
+    case 'challenge': {
+      const m = await fetchJson('data/advisor.json');
+      if (parts[2] === 'umpires') return Object.entries(m.umpires || {}).map(([id, u]) => ({ umpire_id: +id, umpire: u.name })).sort((a, b) => a.umpire.localeCompare(b.umpire));
+      return predictLocal(m, new URLSearchParams(query));
+    }
   }
   throw new Error(url);
 }
@@ -190,7 +204,7 @@ function drawBoard() {
 async function loadBoard() {
   rows = await get(`/api/leaderboard/${$('season').value}`);
   header($('board'), COLS, (k) => { sortAsc = k === sortKey ? !sortAsc : k === 'rank' || k === 'umpire'; sortKey = k; drawBoard(); });
-  drawBoard(); loadFraming();
+  drawBoard();
 }
 
 function lineChart(points, yLabel) {
@@ -248,38 +262,49 @@ async function loadTrends() {
 }
 
 async function loadFraming() {
+  const season = $('framingSeason').value;
+  $('framingYear').textContent = season;
   const body = $('frameTable').tBodies[0]; body.replaceChildren();
   header($('frameTable'), [{ label: 'Catcher' }, { label: 'Pitches', num: true }, { label: 'Extra strikes / 100 (95% CI)', num: true }, { label: 'Lean' }]);
   try {
-    const f = await get(`/api/framing/${$('season').value}`);
+    const f = await get(`/api/framing/${season}`);
     [...f.slice(0, 8), ...f.slice(-5)].forEach((c) => { const tr = document.createElement('tr');
       [c.catcher, c.pitches.toLocaleString(), `${sgn(c.extra_per_100)} (${sgn(c.low)} to ${sgn(c.high)})`, c.clear].forEach((v, i) => cell(tr, v, i === 1 || i === 2 ? 'num' : ''));
       body.appendChild(tr); });
-  } catch { const tr = document.createElement('tr'); cell(tr, `No framing report for ${$('season').value} yet (run python -m analysis.bias --season ${$('season').value}).`); body.appendChild(tr); }
+  } catch { const tr = document.createElement('tr'); cell(tr, `No framing report for ${season} yet (run python -m analysis.bias --season ${season}).`); body.appendChild(tr); }
 }
 
 // ---------------- challenge advisor
 async function advise() {
-  const d = parseFloat($('dist').value);
-  $('distLabel').textContent = d > 0 ? `${d} in on the wrong side (call looks wrong)` : d < 0 ? `${-d} in on the right side (call looks right)` : 'right on the edge';
-  const q = new URLSearchParams({ wrong_side_in: d, call: $('call').value, balls: $('balls').value, strikes: $('strikes').value, challenger: $('who').value });
+  const q = new URLSearchParams({ call: $('call').value, region: $('region').value, balls: $('balls').value,
+    strikes: $('strikes').value, pitch: $('pitch').value });
+  if ($('ump').value) q.set('umpire_id', $('ump').value);
   try {
     const r = await get(`/api/challenge/predict?${q}`);
     $('prob').textContent = pct(r.probability, 0);
     $('rec').innerHTML = '';
-    const pill = document.createElement('span'); pill.className = 'pill ' + (r.recommend ? 'yes' : 'no');
-    pill.textContent = r.recommend ? 'Worth challenging' : 'Probably not worth it'; $('rec').appendChild(pill);
-    $('league').textContent = `League-wide, ${pct(r.league_overturn_rate)} of 2026 challenges were overturned.`;
+    const pill = document.createElement('span'); pill.className = 'pill ' + (r.compared === 'better' ? 'yes' : r.compared === 'worse' ? 'no' : '');
+    pill.textContent = { better: 'Better odds than a typical close call', worse: 'Worse odds than a typical close call', average: 'About a typical close call' }[r.compared]; $('rec').appendChild(pill);
+    const stakes = ($('call').value === 'strike' && $('strikes').value === '2') ? ' A wrong strike three ends the at-bat, so this one matters more.'
+      : ($('call').value === 'ball' && $('balls').value === '3') ? ' A wrong ball four is a free walk, so this one matters more.' : '';
+    $('league').textContent = `A typical close 2026 call was wrong ${pct(r.wrong_rate)} of the time, yet players won ${pct(r.challenge_win_rate)} of their challenges: these clues only nudge the odds, and what the player saw matters most.${stakes}`;
   } catch { $('prob').textContent = '–'; $('rec').textContent = 'Advisor not available yet (run python -m analysis.challenge_advisor).'; }
+}
+async function loadAdvisorUmpires() {
+  try {
+    (await get('/api/challenge/umpires')).forEach((u) => { const o = document.createElement('option'); o.value = u.umpire_id; o.textContent = u.umpire; $('ump').appendChild(o); });
+  } catch { /* advisor not built yet */ }
 }
 
 (async function init() {
   const s = await get('/api/seasons');
-  s.slice().reverse().forEach((y) => { const o = document.createElement('option'); o.value = y; o.textContent = y + (y >= 2026 ? ' (ABS)' : ''); $('season').appendChild(o); });
-  $('season').value = s.includes(2025) ? 2025 : s[s.length - 1];
+  ['season', 'framingSeason'].forEach((id) => s.slice().reverse().forEach((y) => {
+    const o = document.createElement('option'); o.value = y; o.textContent = y + (y >= 2026 ? ' (ABS)' : ''); $(id).appendChild(o); }));
+  $('season').value = $('framingSeason').value = s.includes(2025) ? 2025 : s[s.length - 1];
   $('season').onchange = loadBoard; $('search').oninput = drawBoard;
-  ['dist', 'call', 'balls', 'strikes', 'who'].forEach((id) => $(id).oninput = advise);
-  loadBoard(); loadTrends(); advise();
+  $('framingSeason').onchange = loadFraming; loadFraming();
+  ['call', 'region', 'balls', 'strikes', 'pitch', 'ump'].forEach((id) => $(id).onchange = advise);
+  loadBoard(); loadTrends(); loadAdvisorUmpires(); advise();
 })();
 </script>
 </body>

@@ -36,3 +36,17 @@ def test_trends_summarize_each_season_and_persistence(tmp_path):
     assert summary.loc[0, "missed_per_game"] > summary.loc[1, "missed_per_game"]
     text = (reports / "trends.md").read_text()
     assert "Is umpire accuracy a stable trait?" in text and "| 2024→2025 | 10 | 1.00 |" in text
+
+
+def test_leans_across_seasons_section(tmp_path):
+    from analysis.trends import LEAN_COLUMNS, leans_across_seasons
+    rows = []
+    for s in (2019, 2020):
+        for dim, groups in LEAN_COLUMNS.values():
+            for g in groups:
+                rows.append({"season": s, "dimension": dim, "group": g,
+                             "extra_per_100": -1.0 if g in ("0-2", "1-2", "2-2", "3-2", "Inside edge") else 1.0})
+        pd.DataFrame([r for r in rows if r["season"] == s]).to_csv(tmp_path / f"bias_summary_{s}.csv", index=False)
+    leans = leans_across_seasons(tmp_path, [2019, 2020, 2021])
+    assert leans["season"].tolist() == [2019, 2020]
+    assert (leans["Two strikes (0-2, 1-2, 2-2, 3-2)"] < 0).all()

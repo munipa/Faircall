@@ -79,7 +79,36 @@ def year_to_year(reports_dir: Path, seasons: list[int]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def _markdown(summary: pd.DataFrame, persistence: pd.DataFrame) -> str:
+LEAN_COLUMNS = {
+    "Hitter's counts (2-0, 3-0, 3-1)": ("count", ["2-0", "3-0", "3-1"]),
+    "Pitcher's counts (0-2, 1-2)": ("count", ["0-2", "1-2"]),
+    "Two strikes (0-2, 1-2, 2-2, 3-2)": ("count", ["0-2", "1-2", "2-2", "3-2"]),
+    "Inside edge": ("close_region", ["Inside edge"]),
+    "Outside edge": ("close_region", ["Outside edge"]),
+}
+
+
+def leans_across_seasons(reports_dir: Path, seasons: list[int]) -> pd.DataFrame:
+    """Average extra strikes per 100 for each lean, by season, from analysis.bias outputs."""
+    rows = []
+    for s in seasons:
+        path = reports_dir / f"bias_summary_{s}.csv"
+        if not path.exists():
+            continue
+        df = pd.read_csv(path).drop_duplicates(["dimension", "group"])
+        row = {"season": s}
+        for label, (dim, groups) in LEAN_COLUMNS.items():
+            part = df[(df["dimension"] == dim) & (df["group"].isin(groups))]
+            row[label] = part["extra_per_100"].mean() if len(part) == len(groups) else np.nan
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+TRACKING_CHANGE = 2020     # MLB moved from TrackMan to Hawk-Eye tracking
+
+
+def _markdown(summary: pd.DataFrame, persistence: pd.DataFrame,
+              leans: pd.DataFrame | None = None) -> str:
     lines = ["# Umpire accuracy across seasons", "",
              "| Season | Calls | Accuracy | Missed per game | Close-pitch accuracy | "
              "Strike rate | Zone top (in) | Zone bottom (in) |", "|---|---|---|---|---|---|---|---|"]
@@ -98,6 +127,10 @@ def _markdown(summary: pd.DataFrame, persistence: pd.DataFrame) -> str:
         lines.append(f"- Before ABS, Statcast's average zone top moved by up to {drift:.2f} inches "
                      "between seasons. Part of any year-to-year change can come from the "
                      "measurement, not the umpires, so treat small changes with care.")
+    if summary["season"].min() < TRACKING_CHANGE <= summary["season"].max():
+        lines.append(f"- MLB switched pitch tracking from TrackMan to Hawk-Eye in {TRACKING_CHANGE}. "
+                     "Seasons before and after it measure location and the zone with different "
+                     "systems, so part of the change across that line can come from the switch.")
     if (summary["season"] >= ABS_SEASON).any():
         abs_row = summary[summary["season"] >= ABS_SEASON].iloc[0]
         lines.append(f"- {int(abs_row.season)} uses a height-based ABS zone and the umpires' "
@@ -115,6 +148,23 @@ def _markdown(summary: pd.DataFrame, persistence: pd.DataFrame) -> str:
                   f"extra strikes {persistence['extra_strikes_r'].mean():.2f}. "
                   "Higher means umpires' tendencies carry over, so they reflect the umpire "
                   "rather than luck."]
+    if leans is not None and not leans.empty:
+        cols = list(LEAN_COLUMNS)
+        lines += ["", "## Do the leans hold every season?", "",
+                  "Average extra strikes per 100 pitches beyond location (from analysis.bias). "
+                  "Positive = more strikes than location explains.", "",
+                  "| Season | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
+        for r in leans.itertuples(index=False):
+            vals = [f"{v:+.2f}" if pd.notna(v) else "–" for v in r[1:]]
+            lines.append(f"| {r.season} | " + " | ".join(vals) + " |")
+        lines.append("")
+        n = len(leans)
+        for col, sign, words in ((cols[0], 1, "more strikes in hitter's counts"),
+                                 (cols[2], -1, "fewer strikes with two strikes"),
+                                 (cols[3], -1, "fewer strikes on the inside edge"),
+                                 (cols[4], 1, "more strikes on the outside edge")):
+            held = int((np.sign(leans[col]) == sign).sum())
+            lines.append(f"- {words.capitalize()}: {held} of {n} seasons.")
     return "\n".join(lines) + "\n"
 
 
@@ -159,8 +209,9 @@ def run(seasons: list[int] | None = None, raw_dir: Path = RAW_DIR,
         rows.append(season_summary(s, raw_dir))
     summary = pd.DataFrame(rows)
     persistence = year_to_year(reports_dir, seasons)
+    leans = leans_across_seasons(reports_dir, seasons)
     reports_dir.mkdir(parents=True, exist_ok=True)
-    report = _markdown(summary, persistence)
+    report = _markdown(summary, persistence, leans)
     (reports_dir / "trends.md").write_text(report)
     summary.to_csv(reports_dir / "trends.csv", index=False)       # read by the app
     _plot(summary, reports_dir / "trends.png")

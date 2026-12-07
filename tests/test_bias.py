@@ -55,3 +55,21 @@ def test_run_finds_planted_count_and_catcher_leans(tmp_path):
     assert out["framing"].iloc[0]["fielder_2"] == 1
     text = (tmp_path / "rep" / "bias_2025.md").read_text()
     assert "## By count" in text and "Catcher framing" in text
+
+
+def test_summary_csv_and_fill_names(tmp_path, monkeypatch):
+    import analysis.bias as bias
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    _season(n=12000).to_parquet(raw / "statcast_2024_06.parquet")
+    rep = tmp_path / "rep"
+    bias.run(2024, model="logistic", raw_dir=raw, reports_dir=rep, min_catcher=500)
+    summary = pd.read_csv(rep / "bias_summary_2024.csv")
+    assert {"count", "close_region", "previous_pitch"} <= set(summary["dimension"])
+    assert "Catcher 1" in (rep / "bias_2024.md").read_text()
+
+    monkeypatch.setattr(bias, "catcher_names", lambda ids: {int(i): f"Name {int(i)}" for i in ids})
+    filled = bias.fill_catcher_names(rep)
+    assert filled[2024] > 0
+    assert "| Name 1 |" in (rep / "bias_2024.md").read_text()
+    assert pd.read_csv(rep / "catcher_framing_2024.csv")["catcher"].str.startswith("Name").all()

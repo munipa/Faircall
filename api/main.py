@@ -101,20 +101,28 @@ def _advisor(season: int = 2026) -> dict:
     return json.loads(path.read_text())
 
 
+@app.get("/api/challenge/umpires")
+def challenge_umpires() -> list[dict]:
+    """Umpires the advisor has scouting for, for the website's dropdown."""
+    umps = _advisor().get("umpires", {})
+    return sorted(({"umpire_id": int(k), "umpire": v["name"]} for k, v in umps.items()),
+                  key=lambda u: u["umpire"])
+
+
 @app.get("/api/challenge/predict")
 def challenge_predict(
-        wrong_side_in: float = Query(..., ge=-12, le=12,
-                                     description="inches on the wrong side for the call; "
-                                                 "negative = the call looks right"),
         call: str = Query(..., pattern="^(strike|ball)$"),
+        region: str = Query(..., pattern="^(top|bottom|inside|outside)$"),
         balls: int = Query(0, ge=0, le=3), strikes: int = Query(0, ge=0, le=2),
-        challenger: str = Query("batter", pattern="^(batter|catcher|pitcher)$")) -> dict:
-    from analysis.challenge_advisor import predict
+        pitch: str = Query("Fastball", pattern="^(Fastball|Breaking ball|Offspeed)$"),
+        umpire_id: int | None = None) -> dict:
+    from analysis.challenge_advisor import compare, predict
 
     model = _advisor()
-    p = predict(model, wrong_side_in, call == "strike", balls, strikes, challenger)
-    return {"probability": round(p, 4), "recommend": p >= 0.5,
-            "league_overturn_rate": model.get("overturn_rate")}
+    p = predict(model, call, region, balls, strikes, pitch, umpire_id)
+    rate = model.get("wrong_rate")
+    return {"probability": round(p, 4), "compared": compare(p, rate) if rate else None,
+            "wrong_rate": rate, "challenge_win_rate": model.get("challenge_win_rate")}
 
 
 FIGURE = re.compile(r"(strike_zone|abs_fixes)_\d{4}\.png")

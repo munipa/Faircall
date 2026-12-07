@@ -13,6 +13,7 @@ original calls are restored first (pipeline.abs).
 Usage:
     python -m analysis.bias --season 2025
     python -m analysis.bias --season 2025 --catcher-names    # look up catcher names online
+    python -m analysis.bias --fill-names                      # add names to existing reports
 
 Writes: reports/bias_<season>.md, reports/bias_counts_<season>.png,
         reports/catcher_framing_<season>.csv
@@ -254,17 +255,58 @@ def run(season: int, *, folds: int = 5, model: str = "xgboost", names: bool = Fa
     framing.to_csv(reports_dir / f"catcher_framing_{season}.csv", index=False)
     counts = lean(df, "count")
     plot_counts(counts, season, reports_dir / f"bias_counts_{season}.png")
+    summary_tables = [("count", counts.rename(columns={"count": "group"}))]
+    for dim in ("previous_pitch", "batting_side", "matchup", "pitch_group"):
+        if dim in df:
+            summary_tables.append((dim, lean(df, dim).rename(columns={dim: "group"})))
+    summary_tables.append(("close_region", lean(df[df["close"]], "region").rename(columns={"region": "group"})))
+    pd.concat([t.assign(dimension=d, season=season) for d, t in summary_tables]).to_csv(
+        reports_dir / f"bias_summary_{season}.csv", index=False)     # read by analysis.trends
     print("\n" + report)
     return {"counts": counts, "framing": framing, "pitches": len(df)}
 
 
+def fill_catcher_names(reports_dir: Path = REPORTS_DIR) -> dict[int, int]:
+    """Replace 'Catcher <id>' with real names in every framing CSV and bias report (needs internet)."""
+    filled = {}
+    for csv in sorted(reports_dir.glob("catcher_framing_*.csv")):
+        season = int(csv.stem.rsplit("_", 1)[1])
+        df = pd.read_csv(csv)
+        missing = df["catcher"].str.fullmatch(r"Catcher \d+")
+        if not missing.any():
+            continue
+        names = catcher_names(df.loc[missing, "fielder_2"].astype(int).tolist())
+        if not names:
+            continue
+        md = reports_dir / f"bias_{season}.md"
+        text = md.read_text() if md.exists() else ""
+        for i in df.index[missing]:
+            cid = int(df.at[i, "fielder_2"])
+            if cid in names:
+                text = text.replace(f"| Catcher {cid} |", f"| {names[cid]} |")
+                df.at[i, "catcher"] = names[cid]
+        df.to_csv(csv, index=False)
+        if md.exists():
+            md.write_text(text)
+        filled[season] = int(missing.sum() - df["catcher"].str.fullmatch(r"Catcher \d+").sum())
+        print(f"{season}: filled {filled[season]} catcher names")
+    return filled
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    p.add_argument("--season", type=int, required=True)
+    p.add_argument("--season", type=int)
     p.add_argument("--folds", type=int, default=5)
     p.add_argument("--catcher-names", action="store_true", help="look up names online")
+    p.add_argument("--fill-names", action="store_true",
+                   help="only fill in catcher names in existing reports (needs internet)")
     a = p.parse_args()
-    run(a.season, folds=a.folds, names=a.catcher_names)
+    if a.fill_names:
+        fill_catcher_names()
+    elif a.season:
+        run(a.season, folds=a.folds, names=a.catcher_names)
+    else:
+        p.error("give --season YEAR or --fill-names")
 
 
 if __name__ == "__main__":

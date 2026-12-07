@@ -17,6 +17,7 @@
 
 - Missed calls per game went from 14.9 in 2017 to 9.9 in 2026.
 - Before ABS, Statcast's average zone top moved by up to 1.38 inches between seasons. Part of any year-to-year change can come from the measurement, not the umpires, so treat small changes with care.
+- MLB switched pitch tracking from TrackMan to Hawk-Eye in 2020. Seasons before and after it measure location and the zone with different systems, so part of the change across that line can come from the switch.
 - 2026 uses a height-based ABS zone and the umpires' original calls (5,686 overturned calls restored), so compare it with earlier seasons cautiously.
 
 ## Is umpire accuracy a stable trait?
@@ -36,3 +37,25 @@ Correlation of each umpire's numbers from one season to the next (1 = perfectly 
 | 2025→2026 | 81 | 0.66 | 0.59 |
 
 Average: accuracy 0.61, extra strikes 0.58. Higher means umpires' tendencies carry over, so they reflect the umpire rather than luck.
+
+## Do the leans hold every season?
+
+Average extra strikes per 100 pitches beyond location (from analysis.bias). Positive = more strikes than location explains.
+
+| Season | Hitter's counts (2-0, 3-0, 3-1) | Pitcher's counts (0-2, 1-2) | Two strikes (0-2, 1-2, 2-2, 3-2) | Inside edge | Outside edge |
+|---|---|---|---|---|---|
+| 2017 | +2.84 | -1.92 | -1.49 | -11.31 | +5.43 |
+| 2018 | +2.75 | -2.03 | -1.55 | -12.75 | +6.24 |
+| 2019 | +2.62 | -1.93 | -1.52 | -11.71 | +5.88 |
+| 2020 | +2.57 | -1.83 | -1.58 | -8.75 | +4.78 |
+| 2021 | +2.52 | -1.75 | -1.36 | -9.51 | +4.91 |
+| 2022 | +2.49 | -1.68 | -1.29 | -7.36 | +3.71 |
+| 2023 | +2.38 | -1.91 | -1.37 | -6.87 | +3.46 |
+| 2024 | +2.41 | -1.84 | -1.47 | -7.89 | +3.73 |
+| 2025 | +2.28 | -1.60 | -1.27 | -5.07 | +2.52 |
+| 2026 | +1.73 | -1.35 | -1.25 | -3.02 | +1.65 |
+
+- More strikes in hitter's counts: 10 of 10 seasons.
+- Fewer strikes with two strikes: 10 of 10 seasons.
+- Fewer strikes on the inside edge: 10 of 10 seasons.
+- More strikes on the outside edge: 10 of 10 seasons.

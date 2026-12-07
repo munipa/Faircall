@@ -1,74 +1,63 @@
 # Challenge advisor, 2026
 
-Trained and validated on 10,572 real ABS challenges (5-fold cross-validation grouped by game).
+Should you challenge this call? The advisor uses only what a player knows in the moment: the call, roughly where the pitch was (high, low, inside or outside edge, not which side of the line), the count, the pitch type, and scouting from 2025 on the umpire and catcher.
 
-| Model | AUC | Brier | Log loss | Accuracy |
-|---|---|---|---|---|
-| Always guess the average (53.8%) | 0.500 | 0.249 | 0.690 | 53.8% |
-| Challenge advisor | 0.999 | 0.009 | 0.041 | 99.9% |
+Trained on 115,368 close 2026 pitches (within 3 inches of the zone edge, either side), of which 20.2% were called wrong. Validated with 5-fold cross-validation grouped by game.
 
-## Overturn rate by where the pitch was
-
-| Pitch vs the call | Challenges | Actually overturned | Advisor predicted |
+| Model | AUC | Log loss | Brier |
 |---|---|---|---|
-| Call looks right by 2+ in | 980 | 0.0% (0 of 980) | 0.0% |
-| Looks right by 1–2 in | 1,460 | 0.1% (1 of 1,460) | 0.0% |
-| Looks right by 0–1 in | 2,442 | 0.0% (1 of 2,442) | 6.4% |
-| Looks wrong by 0–1 in | 2,667 | 99.9% (2,664 of 2,667) | 94.0% |
-| Looks wrong by 1–2 in | 1,860 | 100.0% (1,860 of 1,860) | 100.0% |
-| Looks wrong by 2+ in | 1,163 | 99.7% (1,160 of 1,163) | 100.0% |
+| Guess the average (20.2% wrong) | 0.500 | 0.5036 | 0.1614 |
+| Advisor (logistic regression) | 0.561 | 0.5000 | 0.1602 |
+| XGBoost, same inputs | 0.573 | 0.4983 | 0.1596 |
 
-## What matters
+The website uses the logistic regression: it's nearly as good and easy to explain.
 
-- Location almost completely decides the outcome: a pitch on the wrong side of the zone for the call is overturned nearly every time, and one on the right side almost never is.
-- Catchers' challenges succeed more than batters' at the same location (odds × 1.05); pitchers' (odds × 0.85).
+## Calibration
 
-## Missed opportunities
+| Advisor says | Close calls | Actually wrong |
+|---|---|---|
+| 0%–20% | 60,546 | 17.4% |
+| 20%–30% | 54,110 | 23.3% |
+| 30%–40% | 712 | 26.8% |
 
-- Umpire misses: 24,134 (9.9 per game); teams challenged 23.6% (5,690 of 24,134).
-- Misses by 1+ inch, which the advisor rates as likely overturns: 9,457; challenged 32.0% (3,023 of 9,457).
-- Challenges on calls that were right (wasted): 46.2% (4,882 of 10,572).
-- Wrong strike threes (a batter rung up on a ball): 1,448; fixed by ABS 44.8% (649 of 1,448).
-- Wrong ball fours (a walk on a strike): 851; fixed by ABS 42.3% (360 of 851).
+## Where calls go wrong most
 
-## Teams
+Chance a close call is wrong, by call and edge, at a 1-1 count on a fastball with an average umpire:
 
-Clear misses left = misses of 1+ inch that hurt the team and were not challenged.
+| Edge | Called strike | Called ball |
+|---|---|---|
+| Top | 25.8% | 19.7% |
+| Bottom | 22.0% | 20.5% |
+| Inside | 15.9% | 18.4% |
+| Outside | 22.1% | 18.1% |
 
-| Team | Challenges | Overturned | Clear misses left |
-|---|---|---|---|
-| CIN | 371 | 61.7% | 269 |
-| AZ | 308 | 59.7% | 218 |
-| ATH | 375 | 59.7% | 224 |
-| CHC | 339 | 58.7% | 189 |
-| TEX | 294 | 57.8% | 205 |
-| PHI | 333 | 57.4% | 166 |
-| DET | 331 | 57.1% | 218 |
-| MIA | 401 | 56.6% | 216 |
-| KC | 332 | 55.4% | 217 |
-| TOR | 341 | 55.1% | 216 |
-| BOS | 335 | 54.6% | 229 |
-| NYY | 398 | 54.5% | 187 |
-| LAD | 311 | 54.3% | 214 |
-| MIN | 451 | 54.3% | 209 |
-| COL | 386 | 54.1% | 188 |
-| LAA | 369 | 53.7% | 219 |
-| ATL | 305 | 53.1% | 183 |
-| MIL | 381 | 52.8% | 253 |
-| TB | 342 | 52.6% | 206 |
-| HOU | 385 | 52.2% | 194 |
-| SF | 335 | 51.3% | 215 |
-| NYM | 384 | 51.3% | 216 |
-| SEA | 336 | 50.6% | 207 |
-| WSH | 339 | 50.4% | 234 |
-| SD | 341 | 50.4% | 213 |
-| BAL | 325 | 49.8% | 243 |
-| STL | 285 | 49.5% | 208 |
-| CWS | 442 | 49.3% | 205 |
-| CLE | 340 | 48.8% | 229 |
-| PIT | 357 | 46.8% | 244 |
+Other factors (odds multiplier on the call being wrong):
 
-## How to read this
+- Strike two strikes: ×1.22
+- Ball batter ahead: ×0.87
+- Ball three balls: ×1.14
+- Ball two strikes: ×0.93
+- Umpire lean: ×1.07 per point
+- Catcher framing: ×1.06 per point
+- Strike batter ahead: ×1.05
+- Offspeed: ×0.95
+- Strike three balls: ×0.96
+- Umpire edge misses: ×1.03 per point
+- First pitch: ×0.97
+- Breaking ball: ×1.03
 
-- Location comes from pitch tracking, which players can't see in the moment, so the advisor is an upper bound on good decisions and a post-game guide.
-- FairCall's zone agrees with ABS rulings on 99.9% of challenged pitches, so location almost decides the outcome; the useful part is spotting which misses deserved a challenge.
+## Against the challenges players actually made
+
+- 9,894 real 2026 challenges on close pitches; players won 54.0%.
+- The advisor separates winners from losers with AUC 0.502 (0.5 = no better than chance).
+
+| Advisor rated the challenge | Challenges | Won |
+|---|---|---|
+| Under 30% | 9,749 | 54.1% |
+| 30–50% | 145 | 50.3% |
+
+## Limits
+
+- "Close" and the edge come from pitch tracking; a player's own read of the pitch is rougher.
+- Players see more than these inputs (the catcher's reaction, the batter's read), which is why their own picks can beat the advisor.
+- Scouting uses the previous season; umpires or catchers new to the league get league averages.
