@@ -6,7 +6,7 @@ then open http://127.0.0.1:8000
 
 Reads the files the analysis scripts write to reports/ (set FAIRCALL_REPORTS to
 use another folder): umpire_leaderboard_<season>.csv, catcher_framing_<season>.csv,
-trends.csv and challenge_advisor_<season>.json.
+trends.csv, challenge_advisor_<season>.json and report_cards_<season>.json.
 """
 from __future__ import annotations
 
@@ -62,6 +62,12 @@ def leaderboard(season: int) -> list[dict]:
     return _records(board[[c for c in LEADERBOARD_COLUMNS if c in board]])
 
 
+def _report_cards(season: int) -> dict:
+    """Cards written by python -m llm.report_cards, keyed by umpire id; {} if none yet."""
+    path = reports_dir() / f"report_cards_{season}.json"
+    return json.loads(path.read_text()).get("cards", {}) if path.exists() else {}
+
+
 @app.get("/api/umpires/{umpire_id}")
 def umpire(umpire_id: int) -> dict:
     history = []
@@ -69,8 +75,11 @@ def umpire(umpire_id: int) -> dict:
         row = _board(season)
         row = row[row["umpire_id"] == umpire_id]
         if len(row):
-            history.append({"season": season, **_records(row[[c for c in LEADERBOARD_COLUMNS
-                                                               if c in row]])[0]})
+            entry = {"season": season, **_records(row[[c for c in LEADERBOARD_COLUMNS if c in row]])[0]}
+            card = _report_cards(season).get(str(umpire_id))
+            if card:
+                entry["report_card"] = card["text"]
+            history.append(entry)
     if not history:
         raise HTTPException(404, "umpire not found")
     return {"umpire_id": umpire_id, "umpire": history[-1]["umpire"], "history": history}

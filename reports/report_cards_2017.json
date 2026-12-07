@@ -1,0 +1,358 @@
+{
+ "season": 2017,
+ "model": "llama3:instruct",
+ "cards": {
+  "427081": {
+   "text": "Eric Cooper ranked 1 of 88 umpires by accuracy in 2017. Across 27 games and 4,071 called pitches, 92.5% of their calls matched the measured strike zone, about 11.3 missed calls per game. On close pitches near the edge of the zone they were right 71.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "483569": {
+   "text": "Vic Carapazza ranked 2 of 88 umpires by accuracy in 2017. Across 29 games and 4,278 called pitches, 92.5% of their calls matched the measured strike zone, about 11.1 missed calls per game. On close pitches near the edge of the zone they were right 72.3% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "521251": {
+   "text": "Ben May ranked 3 of 88 umpires by accuracy in 2017. Across 23 games and 3,555 called pitches, 91.8% of their calls matched the measured strike zone, about 12.7 missed calls per game. On close pitches near the edge of the zone they were right 69.9% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427013": {
+   "text": "Lance Barksdale ranked 4 of 88 umpires by accuracy in 2017. Across 31 games and 4,927 called pitches, 91.8% of their calls matched the measured strike zone, about 13.1 missed calls per game. On close pitches near the edge of the zone they were right 70.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "524988": {
+   "text": "Tom Woodring ranked 5 of 88 umpires by accuracy in 2017. Across 26 games and 3,903 called pitches, 91.7% of their calls matched the measured strike zone, about 12.4 missed calls per game. On close pitches near the edge of the zone they were right 69.1% of the time. Their zone leaned toward hitters, with 1.8 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "573596": {
+   "text": "Pat Hoberg ranked 6 of 88 umpires by accuracy in 2017. Across 29 games and 4,779 called pitches, 91.6% of their calls matched the measured strike zone, about 13.8 missed calls per game. On close pitches near the edge of the zone they were right 70.2% of the time. Their zone leaned toward hitters, with 1.3 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "503077": {
+   "text": "Adam Hamari ranked 7 of 88 umpires by accuracy in 2017. Across 27 games and 4,172 called pitches, 91.6% of their calls matched the measured strike zone, about 13.0 missed calls per game. On close pitches near the edge of the zone they were right 69.5% of the time. Their zone leaned toward pitchers, with 1.1 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "504381": {
+   "text": "Will Little ranked 8 of 88 umpires by accuracy in 2017. Across 27 games and 4,253 called pitches, 91.5% of their calls matched the measured strike zone, about 13.4 missed calls per game. On close pitches near the edge of the zone they were right 69.7% of the time. Their zone leaned toward pitchers, with 0.7 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "483630": {
+   "text": "John Tumpane ranked 9 of 88 umpires by accuracy in 2017. Across 28 games and 4,354 called pitches, 91.4% of their calls matched the measured strike zone, about 13.3 missed calls per game. On close pitches near the edge of the zone they were right 69.2% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 1.5 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427053": {
+   "text": "Mark Carlson ranked 10 of 88 umpires by accuracy in 2017. Across 28 games and 4,275 called pitches, 91.4% of their calls matched the measured strike zone, about 13.1 missed calls per game. On close pitches near the edge of the zone they were right 71.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427533": {
+   "text": "Mark Wegner ranked 11 of 88 umpires by accuracy in 2017. Across 30 games and 4,681 called pitches, 91.4% of their calls matched the measured strike zone, about 13.4 missed calls per game. On close pitches near the edge of the zone they were right 70.2% of the time. Their zone leaned toward hitters, with 1.7 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 4.1 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "503490": {
+   "text": "Chris Segal ranked 12 of 88 umpires by accuracy in 2017. Across 31 games and 4,676 called pitches, 91.4% of their calls matched the measured strike zone, about 13.0 missed calls per game. On close pitches near the edge of the zone they were right 69.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts, they called 2.1 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "547380": {
+   "text": "Carlos Torres ranked 13 of 88 umpires by accuracy in 2017. Across 29 games and 4,447 called pitches, 91.4% of their calls matched the measured strike zone, about 13.2 missed calls per game. On close pitches near the edge of the zone they were right 70.0% of the time. Their zone leaned toward hitters, with 2.2 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 1.6 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427156": {
+   "text": "Mike Everitt ranked 14 of 88 umpires by accuracy in 2017. Across 32 games and 5,074 called pitches, 91.4% of their calls matched the measured strike zone, about 13.7 missed calls per game. On close pitches near the edge of the zone they were right 70.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "503502": {
+   "text": "Ryan Blakney ranked 15 of 88 umpires by accuracy in 2017. Across 29 games and 4,424 called pitches, 91.3% of their calls matched the measured strike zone, about 13.2 missed calls per game. On close pitches near the edge of the zone they were right 71.8% of the time. Their zone leaned toward hitters, with 1.0 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.6 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "484198": {
+   "text": "Alan Porter ranked 16 of 88 umpires by accuracy in 2017. Across 29 games and 4,743 called pitches, 91.3% of their calls matched the measured strike zone, about 14.2 missed calls per game. On close pitches near the edge of the zone they were right 70.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "482620": {
+   "text": "Chris Conroy ranked 17 of 88 umpires by accuracy in 2017. Across 30 games and 4,706 called pitches, 91.3% of their calls matched the measured strike zone, about 13.7 missed calls per game. On close pitches near the edge of the zone they were right 68.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "484499": {
+   "text": "Manny Gonzalez ranked 18 of 88 umpires by accuracy in 2017. Across 28 games and 4,373 called pitches, 91.2% of their calls matched the measured strike zone, about 13.7 missed calls per game. On close pitches near the edge of the zone they were right 70.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.3 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427315": {
+   "text": "Alfonso M\u00e1rquez ranked 19 of 88 umpires by accuracy in 2017. Across 27 games and 4,162 called pitches, 91.2% of their calls matched the measured strike zone, about 13.6 missed calls per game. On close pitches near the edge of the zone they were right 70.4% of the time. Their zone leaned toward hitters, with 1.2 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 2.2 fewer strikes per 100 pitches than expected and on three-ball counts they called 3.2 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "503586": {
+   "text": "Tripp Gibson ranked 20 of 88 umpires by accuracy in 2017. Across 28 games and 4,345 called pitches, 91.2% of their calls matched the measured strike zone, about 13.7 missed calls per game. On close pitches near the edge of the zone they were right 70.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "482608": {
+   "text": "Scott Barry ranked 21 of 88 umpires by accuracy in 2017. Across 26 games and 4,067 called pitches, 91.1% of their calls matched the measured strike zone, about 13.9 missed calls per game. On close pitches near the edge of the zone they were right 70.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "511890": {
+   "text": "Quinn Wolcott ranked 22 of 88 umpires by accuracy in 2017. Across 30 games and 4,783 called pitches, 91.1% of their calls matched the measured strike zone, about 14.2 missed calls per game. On close pitches near the edge of the zone they were right 68.1% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427090": {
+   "text": "Fieldin Culbreth ranked 23 of 88 umpires by accuracy in 2017. Across 27 games and 4,125 called pitches, 91.1% of their calls matched the measured strike zone, about 13.7 missed calls per game. On close pitches near the edge of the zone they were right 67.8% of the time. Their zone leaned toward hitters, with 0.8 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "573597": {
+   "text": "Gabe Morales ranked 24 of 88 umpires by accuracy in 2017. Across 30 games and 4,744 called pitches, 91.0% of their calls matched the measured strike zone, about 14.2 missed calls per game. On close pitches near the edge of the zone they were right 67.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "483919": {
+   "text": "Mark Ripperger ranked 25 of 88 umpires by accuracy in 2017. Across 29 games and 4,418 called pitches, 91.0% of their calls matched the measured strike zone, about 13.8 missed calls per game. On close pitches near the edge of the zone they were right 69.0% of the time. Their zone leaned toward pitchers, with 1.1 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.2 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427108": {
+   "text": "Dana DeMuth ranked 26 of 88 umpires by accuracy in 2017. Across 28 games and 4,488 called pitches, 91.0% of their calls matched the measured strike zone, about 14.5 missed calls per game. On close pitches near the edge of the zone they were right 68.6% of the time. Their zone leaned toward hitters, with 1.5 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "490319": {
+   "text": "Jordan Baker ranked 27 of 88 umpires by accuracy in 2017. Across 30 games and 4,839 called pitches, 90.9% of their calls matched the measured strike zone, about 14.6 missed calls per game. On close pitches near the edge of the zone they were right 68.1% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427093": {
+   "text": "Phil Cuzzi ranked 28 of 88 umpires by accuracy in 2017. Across 30 games and 4,597 called pitches, 90.9% of their calls matched the measured strike zone, about 14.0 missed calls per game. On close pitches near the edge of the zone they were right 68.4% of the time. Their zone leaned toward pitchers, with 1.5 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "503493": {
+   "text": "Sean Barber ranked 29 of 88 umpires by accuracy in 2017. Across 16 games and 2,513 called pitches, 90.8% of their calls matched the measured strike zone, about 14.4 missed calls per game. On close pitches near the edge of the zone they were right 67.2% of the time. Their zone leaned toward hitters, with 1.2 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 2.2 fewer strikes per 100 pitches than expected and on three-ball counts they called 4.9 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427197": {
+   "text": "Chris Guccione ranked 30 of 88 umpires by accuracy in 2017. Across 30 games and 4,699 called pitches, 90.8% of their calls matched the measured strike zone, about 14.5 missed calls per game. On close pitches near the edge of the zone they were right 69.9% of the time. Their zone leaned toward hitters, with 1.1 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 3.1 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "483564": {
+   "text": "Dan Bellino ranked 31 of 88 umpires by accuracy in 2017. Across 30 games and 4,888 called pitches, 90.7% of their calls matched the measured strike zone, about 15.2 missed calls per game. On close pitches near the edge of the zone they were right 66.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427058": {
+   "text": "Gary Cederstrom ranked 32 of 88 umpires by accuracy in 2017. Across 31 games and 5,033 called pitches, 90.7% of their calls matched the measured strike zone, about 15.1 missed calls per game. On close pitches near the edge of the zone they were right 65.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "544728": {
+   "text": "Nic Lentz ranked 33 of 88 umpires by accuracy in 2017. Across 25 games and 3,709 called pitches, 90.7% of their calls matched the measured strike zone, about 13.8 missed calls per game. On close pitches near the edge of the zone they were right 67.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 3.7 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "489954": {
+   "text": "Clint Fagan ranked 34 of 88 umpires by accuracy in 2017. Across 16 games and 2,560 called pitches, 90.7% of their calls matched the measured strike zone, about 14.9 missed calls per game. On close pitches near the edge of the zone they were right 66.4% of the time. Their zone leaned toward hitters, with 2.0 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427113": {
+   "text": "Laz Diaz ranked 35 of 88 umpires by accuracy in 2017. Across 31 games and 4,910 called pitches, 90.6% of their calls matched the measured strike zone, about 14.9 missed calls per game. On close pitches near the edge of the zone they were right 68.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "489985": {
+   "text": "Chad Whitson ranked 36 of 88 umpires by accuracy in 2017. Across 28 games and 4,357 called pitches, 90.6% of their calls matched the measured strike zone, about 14.6 missed calls per game. On close pitches near the edge of the zone they were right 64.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "429805": {
+   "text": "Todd Tichenor ranked 37 of 88 umpires by accuracy in 2017. Across 30 games and 4,787 called pitches, 90.6% of their calls matched the measured strike zone, about 15.0 missed calls per game. On close pitches near the edge of the zone they were right 66.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.3 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427115": {
+   "text": "Mike DiMuro ranked 38 of 88 umpires by accuracy in 2017. Across 10 games and 1,635 called pitches, 90.5% of their calls matched the measured strike zone, about 15.6 missed calls per game. On close pitches near the edge of the zone they were right 66.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 1.7 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427424": {
+   "text": "Jim Reynolds ranked 39 of 88 umpires by accuracy in 2017. Across 30 games and 4,730 called pitches, 90.4% of their calls matched the measured strike zone, about 15.1 missed calls per game. On close pitches near the edge of the zone they were right 66.5% of the time. Their zone leaned toward hitters, with 0.8 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.2 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "521889": {
+   "text": "Stu Scheurwater ranked 40 of 88 umpires by accuracy in 2017. Across 36 games and 5,782 called pitches, 90.4% of their calls matched the measured strike zone, about 15.4 missed calls per game. On close pitches near the edge of the zone they were right 65.2% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427554": {
+   "text": "Jim Wolf ranked 41 of 88 umpires by accuracy in 2017. Across 27 games and 4,299 called pitches, 90.4% of their calls matched the measured strike zone, about 15.3 missed calls per game. On close pitches near the edge of the zone they were right 67.6% of the time. Their zone leaned toward pitchers, with 1.1 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "484183": {
+   "text": "Cory Blaser ranked 42 of 88 umpires by accuracy in 2017. Across 30 games and 4,555 called pitches, 90.3% of their calls matched the measured strike zone, about 14.7 missed calls per game. On close pitches near the edge of the zone they were right 66.0% of the time. Their zone leaned toward pitchers, with 0.7 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.0 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427103": {
+   "text": "Gerry Davis ranked 43 of 88 umpires by accuracy in 2017. Across 28 games and 4,160 called pitches, 90.3% of their calls matched the measured strike zone, about 14.4 missed calls per game. On close pitches near the edge of the zone they were right 65.6% of the time. Their zone leaned toward hitters, with 0.9 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "482663": {
+   "text": "David Rackley ranked 44 of 88 umpires by accuracy in 2017. Across 29 games and 4,528 called pitches, 90.3% of their calls matched the measured strike zone, about 15.1 missed calls per game. On close pitches near the edge of the zone they were right 66.4% of the time. Their zone leaned toward hitters, with 0.8 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.8 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427537": {
+   "text": "Hunter Wendelstedt ranked 45 of 88 umpires by accuracy in 2017. Across 28 games and 4,496 called pitches, 90.3% of their calls matched the measured strike zone, about 15.5 missed calls per game. On close pitches near the edge of the zone they were right 67.9% of the time. Their zone leaned toward pitchers, with 0.8 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.9 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427286": {
+   "text": "Brian Knight ranked 46 of 88 umpires by accuracy in 2017. Across 12 games and 1,886 called pitches, 90.3% of their calls matched the measured strike zone, about 15.2 missed calls per game. On close pitches near the edge of the zone they were right 65.3% of the time. Their zone was neutral, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.5 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427534": {
+   "text": "Bill Welke ranked 47 of 88 umpires by accuracy in 2017. Across 31 games and 4,864 called pitches, 90.3% of their calls matched the measured strike zone, about 15.3 missed calls per game. On close pitches near the edge of the zone they were right 67.5% of the time. Their zone leaned toward hitters, with 1.7 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "431232": {
+   "text": "Chad Fairchild ranked 48 of 88 umpires by accuracy in 2017. Across 32 games and 5,013 called pitches, 90.3% of their calls matched the measured strike zone, about 15.2 missed calls per game. On close pitches near the edge of the zone they were right 67.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 1.8 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427362": {
+   "text": "Jeff Nelson ranked 49 of 88 umpires by accuracy in 2017. Across 32 games and 5,071 called pitches, 90.3% of their calls matched the measured strike zone, about 15.4 missed calls per game. On close pitches near the edge of the zone they were right 67.6% of the time. Their zone leaned toward pitchers, with 1.2 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427206": {
+   "text": "Tom Hallion ranked 50 of 88 umpires by accuracy in 2017. Across 31 games and 4,861 called pitches, 90.2% of their calls matched the measured strike zone, about 15.3 missed calls per game. On close pitches near the edge of the zone they were right 67.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427509": {
+   "text": "Tim Timmons ranked 51 of 88 umpires by accuracy in 2017. Across 31 games and 4,848 called pitches, 90.2% of their calls matched the measured strike zone, about 15.3 missed calls per game. On close pitches near the edge of the zone they were right 65.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427184": {
+   "text": "Greg Gibson ranked 52 of 88 umpires by accuracy in 2017. Across 32 games and 5,009 called pitches, 90.2% of their calls matched the measured strike zone, about 15.3 missed calls per game. On close pitches near the edge of the zone they were right 68.3% of the time. Their zone was neutral, with strikes called in line with what was expected. Additionally, on three-ball counts they called 1.7 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "428442": {
+   "text": "James Hoye ranked 53 of 88 umpires by accuracy in 2017. Across 29 games and 4,940 called pitches, 90.2% of their calls matched the measured strike zone, about 16.7 missed calls per game. On close pitches near the edge of the zone they were right 65.9% of the time. Their zone leaned toward hitters, with 0.9 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.4 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427339": {
+   "text": "Jerry Meals ranked 54 of 88 umpires by accuracy in 2017. Across 32 games and 5,032 called pitches, 90.2% of their calls matched the measured strike zone, about 15.4 missed calls per game. On close pitches near the edge of the zone they were right 66.1% of the time. Their zone leaned toward hitters, with 1.1 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.3 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427292": {
+   "text": "Ron Kulpa ranked 55 of 88 umpires by accuracy in 2017. Across 32 games and 4,908 called pitches, 90.2% of their calls matched the measured strike zone, about 15.1 missed calls per game. On close pitches near the edge of the zone they were right 69.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "596809": {
+   "text": "Ryan Additon ranked 56 of 88 umpires by accuracy in 2017. Across 11 games and 1,720 called pitches, 90.2% of their calls matched the measured strike zone, about 15.4 missed calls per game. On close pitches near the edge of the zone they were right 66.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 3.1 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427129": {
+   "text": "Bruce Dreckman ranked 57 of 88 umpires by accuracy in 2017. Across 33 games and 5,148 called pitches, 90.2% of their calls matched the measured strike zone, about 15.3 missed calls per game. On close pitches near the edge of the zone they were right 68.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "483561": {
+   "text": "Lance Barrett ranked 58 of 88 umpires by accuracy in 2017. Across 28 games and 4,341 called pitches, 90.1% of their calls matched the measured strike zone, about 15.3 missed calls per game. On close pitches near the edge of the zone they were right 69.0% of the time. Their zone leaned toward pitchers, with 1.6 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.7 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427413": {
+   "text": "Tony Randazzo ranked 59 of 88 umpires by accuracy in 2017. Across 23 games and 3,798 called pitches, 90.1% of their calls matched the measured strike zone, about 16.4 missed calls per game. On close pitches near the edge of the zone they were right 65.1% of the time. Their zone leaned toward hitters, with 1.0 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "483912": {
+   "text": "Mike Muchlinski ranked 60 of 88 umpires by accuracy in 2017. Across 30 games and 4,677 called pitches, 90.1% of their calls matched the measured strike zone, about 15.5 missed calls per game. On close pitches near the edge of the zone they were right 66.0% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 4.1 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427269": {
+   "text": "Jeff Kellogg ranked 61 of 88 umpires by accuracy in 2017. Across 28 games and 4,525 called pitches, 90.1% of their calls matched the measured strike zone, about 16.1 missed calls per game. On close pitches near the edge of the zone they were right 66.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427139": {
+   "text": "Doug Eddings ranked 62 of 88 umpires by accuracy in 2017. Across 31 games and 4,734 called pitches, 90.1% of their calls matched the measured strike zone, about 15.2 missed calls per game. On close pitches near the edge of the zone they were right 66.4% of the time. Their zone leaned toward pitchers, with 3.6 more strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.6 more strikes per 100 pitches than expected and on three-ball counts they called 4.3 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427144": {
+   "text": "Paul Emmel ranked 63 of 88 umpires by accuracy in 2017. Across 28 games and 4,432 called pitches, 90.0% of their calls matched the measured strike zone, about 15.8 missed calls per game. On close pitches near the edge of the zone they were right 66.3% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "575629": {
+   "text": "Shane Livensparger ranked 64 of 88 umpires by accuracy in 2017. Across 7 games and 1,107 called pitches, 90.0% of their calls matched the measured strike zone, about 15.9 missed calls per game. On close pitches near the edge of the zone they were right 67.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "482666": {
+   "text": "D.J. Reyburn ranked 65 of 88 umpires by accuracy in 2017. Across 33 games and 5,365 called pitches, 89.9% of their calls matched the measured strike zone, about 16.4 missed calls per game. On close pitches near the edge of the zone they were right 67.3% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427361": {
+   "text": "Paul Nauert ranked 66 of 88 umpires by accuracy in 2017. Across 29 games and 4,608 called pitches, 89.9% of their calls matched the measured strike zone, about 16.0 missed calls per game. On close pitches near the edge of the zone they were right 67.5% of the time. Their zone leaned toward hitters, with 1.6 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427164": {
+   "text": "Andy Fletcher ranked 67 of 88 umpires by accuracy in 2017. Across 26 games and 4,157 called pitches, 89.9% of their calls matched the measured strike zone, about 16.2 missed calls per game. On close pitches near the edge of the zone they were right 65.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "482641": {
+   "text": "Adrian Johnson ranked 68 of 88 umpires by accuracy in 2017. Across 29 games and 4,505 called pitches, 89.9% of their calls matched the measured strike zone, about 15.7 missed calls per game. On close pitches near the edge of the zone they were right 66.1% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427168": {
+   "text": "Marty Foster ranked 69 of 88 umpires by accuracy in 2017. Across 27 games and 4,386 called pitches, 89.9% of their calls matched the measured strike zone, about 16.4 missed calls per game. On close pitches near the edge of the zone they were right 68.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.1 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427344": {
+   "text": "Bill Miller ranked 70 of 88 umpires by accuracy in 2017. Across 32 games and 4,909 called pitches, 89.9% of their calls matched the measured strike zone, about 15.5 missed calls per game. On close pitches near the edge of the zone they were right 66.9% of the time. Their zone leaned toward pitchers, with 3.4 more strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 3.5 more strikes per 100 pitches than expected and on three-ball counts they called 3.4 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427366": {
+   "text": "Brian O'Nora ranked 71 of 88 umpires by accuracy in 2017. Across 31 games and 4,808 called pitches, 89.9% of their calls matched the measured strike zone, about 15.7 missed calls per game. On close pitches near the edge of the zone they were right 65.3% of the time. Their zone leaned toward pitchers, with 0.7 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "577468": {
+   "text": "Roberto Ortiz ranked 72 of 88 umpires by accuracy in 2017. Across 14 games and 2,138 called pitches, 89.9% of their calls matched the measured strike zone, about 15.5 missed calls per game. On close pitches near the edge of the zone they were right 64.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.3 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427019": {
+   "text": "Ted Barrett ranked 73 of 88 umpires by accuracy in 2017. Across 30 games and 4,392 called pitches, 89.8% of their calls matched the measured strike zone, about 14.9 missed calls per game. On close pitches near the edge of the zone they were right 68.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427248": {
+   "text": "Dan Iassogna ranked 74 of 88 umpires by accuracy in 2017. Across 27 games and 4,136 called pitches, 89.8% of their calls matched the measured strike zone, about 15.7 missed calls per game. On close pitches near the edge of the zone they were right 66.7% of the time. Their zone leaned toward pitchers, with 0.8 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427538": {
+   "text": "Joe West ranked 75 of 88 umpires by accuracy in 2017. Across 34 games and 5,400 called pitches, 89.7% of their calls matched the measured strike zone, about 16.3 missed calls per game. On close pitches near the edge of the zone they were right 68.5% of the time. Their zone was neutral, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.1 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427235": {
+   "text": "Sam Holbrook ranked 76 of 88 umpires by accuracy in 2017. Across 32 games and 5,103 called pitches, 89.7% of their calls matched the measured strike zone, about 16.4 missed calls per game. On close pitches near the edge of the zone they were right 64.5% of the time. Their zone leaned toward hitters, with 0.6 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "594151": {
+   "text": "Ramon De Jesus ranked 77 of 88 umpires by accuracy in 2017. Across 17 games and 2,471 called pitches, 89.7% of their calls matched the measured strike zone, about 15.0 missed calls per game. On close pitches near the edge of the zone they were right 67.7% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427192": {
+   "text": "Brian Gorman ranked 78 of 88 umpires by accuracy in 2017. Across 21 games and 3,345 called pitches, 89.6% of their calls matched the measured strike zone, about 16.5 missed calls per game. On close pitches near the edge of the zone they were right 65.1% of the time. Their zone leaned toward pitchers, with 1.2 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427243": {
+   "text": "Marvin Hudson ranked 79 of 88 umpires by accuracy in 2017. Across 28 games and 4,616 called pitches, 89.5% of their calls matched the measured strike zone, about 17.2 missed calls per game. On close pitches near the edge of the zone they were right 66.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427520": {
+   "text": "Larry Vanover ranked 80 of 88 umpires by accuracy in 2017. Across 25 games and 4,014 called pitches, 89.5% of their calls matched the measured strike zone, about 16.9 missed calls per game. On close pitches near the edge of the zone they were right 66.2% of the time. Their zone leaned toward hitters, with 1.2 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.0 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427224": {
+   "text": "Ed Hickox ranked 81 of 88 umpires by accuracy in 2017. Across 17 games and 2,704 called pitches, 89.4% of their calls matched the measured strike zone, about 16.9 missed calls per game. On close pitches near the edge of the zone they were right 65.4% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.0 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427220": {
+   "text": "Angel Hernandez ranked 82 of 88 umpires by accuracy in 2017. Across 29 games and 4,679 called pitches, 89.4% of their calls matched the measured strike zone, about 17.2 missed calls per game. On close pitches near the edge of the zone they were right 65.5% of the time. Their zone was neutral, with strikes called in line with what was expected. Additionally, on three-ball counts they called 1.8 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427299": {
+   "text": "Jerry Layne ranked 83 of 88 umpires by accuracy in 2017. Across 28 games and 4,284 called pitches, 89.2% of their calls matched the measured strike zone, about 16.5 missed calls per game. On close pitches near the edge of the zone they were right 65.6% of the time. Their zone leaned toward hitters, with 1.1 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.1 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "482631": {
+   "text": "Mike Estabrook ranked 84 of 88 umpires by accuracy in 2017. Across 27 games and 4,117 called pitches, 89.1% of their calls matched the measured strike zone, about 16.6 missed calls per game. On close pitches near the edge of the zone they were right 64.5% of the time. Their zone leaned toward pitchers, with 1.6 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427044": {
+   "text": "CB Bucknor ranked 85 of 88 umpires by accuracy in 2017. Across 25 games and 3,849 called pitches, 88.9% of their calls matched the measured strike zone, about 17.0 missed calls per game. On close pitches near the edge of the zone they were right 62.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427095": {
+   "text": "Kerwin Danley in 2017 ranked 86 of 88 umpires by accuracy. Across 25 games and 3,929 called pitches, 88.9% of their calls matched the measured strike zone, about 17.5 missed calls per game. On close pitches near the edge of the zone they were right 65.4% of the time. Their zone leaned toward pitchers, with 1.8 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 5.8 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427128": {
+   "text": "Rob Drake ranked 87 of 88 umpires by accuracy in 2017. Across 30 games and 4,667 called pitches, 88.8% of their calls matched the measured strike zone, about 17.5 missed calls per game. On close pitches near the edge of the zone they were right 65.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427552": {
+   "text": "Mike Winters ranked 88 of 88 umpires by accuracy in 2017. Across 31 games and 4,857 called pitches, 88.7% of their calls matched the measured strike zone, about 17.7 missed calls per game. On close pitches near the edge of the zone they were right 64.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  }
+ }
+}

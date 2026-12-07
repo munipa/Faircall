@@ -40,6 +40,8 @@
   td { padding:7px 10px; border-bottom:1px solid var(--line); }
   tbody tr:hover { background:#F3D9C6; cursor:pointer; }
   .muted { color:var(--muted); font-size:14px; }
+  .report { border-left:4px solid var(--orange); padding:4px 0 4px 16px; margin:0 0 16px; }
+  .report p { margin:6px 0; }
   .pos { color:#8A3A10; } .neg { color:var(--blue); }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
   @media (max-width:800px) { .grid2 { grid-template-columns:1fr; } h1 { font-size:52px; } }
@@ -223,6 +225,16 @@ async function showUmpire(id) {
   const u = await get(`/api/umpires/${id}`), box = $('umpire');
   box.style.display = 'block'; box.replaceChildren();
   const h = document.createElement('h2'); h.textContent = u.umpire; box.appendChild(h);
+  const season = +$('season').value, rated = u.history.find((s) => s.season === season && s.report_card)
+    || u.history.slice().reverse().find((s) => s.report_card);
+  if (rated) {
+    const card = document.createElement('div'); card.className = 'report';
+    const label = document.createElement('div'); label.className = 'eyebrow'; label.textContent = `${rated.season} report card`;
+    const text = document.createElement('p'); text.textContent = rated.report_card;
+    const src = document.createElement('p'); src.className = 'muted';
+    src.textContent = 'Written by a local AI model from the numbers below; every number is checked against the data.';
+    card.append(label, text, src); box.appendChild(card);
+  }
   const note = document.createElement('p'); note.className = 'muted';
   note.textContent = `Accuracy by season (${u.history.length} seasons rated). Orange = 2026, original calls before ABS challenges.`;
   box.appendChild(note);

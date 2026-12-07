@@ -40,14 +40,14 @@ Statcast pitch data → called-strike model → bias and consistency engine → 
 | `models/` | Called-strike models (logistic regression, XGBoost, PyTorch) |
 | `analysis/` | Bias and consistency metrics |
 | `api/` | FastAPI backend |
-| `llm/` | Report card generation |
-| `web/` | React front end |
+| `llm/` | Report cards written by a local LLM (Ollama) |
+| `web/` | Single-page web app |
 | `data/` | Raw and processed data (git-ignored) |
 | `docs/` | AI dev log and reports |
 | `tests/` | Tests |
 
 ## Tech stack
-pybaseball, MLB Stats API, scikit-learn, XGBoost, PyTorch, OpenAI API, FastAPI, React.
+pybaseball, MLB Stats API, scikit-learn, XGBoost, PyTorch, Ollama (local LLM), FastAPI.
 
 ## Setup
 ```bash
@@ -122,6 +122,20 @@ python -m analysis.figures
 ```
 Writes `reports/strike_zone_2025.png` and `reports/abs_fixes_2026.png`. The website shows both.
 
+## Report cards
+A short plain-English report card for each umpire and season, written by a local LLM through
+[Ollama](https://ollama.com), so it needs no API key and costs nothing. Setup, once:
+install Ollama, then `ollama pull llama3:instruct`. Run the leaderboards first, then:
+```bash
+python -m llm.report_cards --season 2025       # or --all for every season
+python -m llm.report_cards --season 2025 --template   # no LLM: template cards
+```
+The model only rewrites facts taken from the leaderboard. Every number in a card is checked
+against those facts, along with opinion words and pronouns, and a card that fails twice falls back to a
+template. Writes `reports/report_cards_<season>.json`; existing cards are kept unless `--force`, so
+an interrupted run resumes. The website shows each umpire's card above their history. Only the
+person regenerating cards needs Ollama: the finished cards are committed with the site.
+
 ## App
 FastAPI backend plus a single web page (leaderboard, umpire histories, trends,
 catcher framing, challenge advisor). Run the analyses first, then:
@@ -131,7 +145,7 @@ uvicorn api.main:app --reload
 and open http://127.0.0.1:8000
 
 ## Status
-Data for 2021-2026, baseline model, umpire leaderboards for every season, 2026 ABS challenges and multi-season trends done. Bias breakdowns, challenge advisor and an app prototype done. LLM report cards, PyTorch comparison and deployment next.
+Data for 2021-2026, baseline model, umpire leaderboards for every season, 2026 ABS challenges and multi-season trends done. Bias breakdowns, challenge advisor, LLM report cards (local model via Ollama) and the website done. PyTorch comparison next.
 
 ## AI tool usage
 Logged in [`docs/AI_DEV_LOG.md`](docs/AI_DEV_LOG.md).
