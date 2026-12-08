@@ -78,3 +78,10 @@ def test_api_attaches_the_card_to_umpire_history(reports):
     run(2025, use_llm=False)
     hist = TestClient(app).get("/api/umpires/7").json()["history"]
     assert hist[0]["report_card"].startswith("Pat Example ranked 3 of 2")
+
+
+def test_2026_cards_always_carry_the_abs_note():
+    from llm.report_cards import ABS_NOTE
+    card = write_card(ROW, 84, 2026, lambda prompt: GOOD.replace("2025", "2026"))
+    assert card["source"] == "llm" and card["text"].endswith(ABS_NOTE)
+    assert template(ROW, 84, 2026).endswith(ABS_NOTE) and ABS_NOTE not in template(ROW, 84, 2025)

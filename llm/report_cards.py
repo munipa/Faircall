@@ -151,6 +151,14 @@ def clean(text: str, fact_list: list[str]) -> str:
     return re.sub(rf"^(\*\*)?{name},?\s*(\({season}\)|{season})?(\*\*)?[:.]?\s+(?=[A-Z])", "", text).strip()
 
 
+ABS_NOTE = "These are the original calls, before ABS challenges."
+
+
+def abs_note(text: str, season: int) -> str:
+    """From 2026 every card must say it rates the original calls; the model tends to drop it."""
+    return text if season < 2026 or "ABS" in text else f"{text} {ABS_NOTE}"
+
+
 def template(row: dict, n_umpires: int, season: int) -> str:
     """Fallback card built from the same facts, with no LLM."""
     name, last = row["umpire"], row["umpire"].split()[-1]
@@ -168,9 +176,7 @@ def template(row: dict, n_umpires: int, season: int) -> str:
             text += f" The zone leaned toward hitters: {_signed(extra)} fewer strikes per 100 pitches than expected."
         else:
             text += " There was no clear lean toward pitchers or hitters."
-    if season >= 2026:
-        text += " These are the original calls, before ABS challenges."
-    return text
+    return abs_note(text, season)
 
 
 def ollama(prompt: str, model: str, host: str) -> str:
@@ -199,7 +205,7 @@ def write_card(row: dict, n_umpires: int, season: int, generate=None) -> dict:
             text = clean(generate(prompt), fact_list)
             problems = check(text, fact_list)
             if not problems:
-                return {"text": text, "source": "llm"}
+                return {"text": abs_note(text, season), "source": "llm"}
             prompt += f"\n\nYour last draft had problems ({'; '.join(problems)}). Write it again, following the rules."
         return {"text": template(row, n_umpires, season), "source": "template",
                 "llm_problems": problems}

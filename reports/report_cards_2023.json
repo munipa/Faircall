@@ -1,0 +1,366 @@
+{
+ "season": 2023,
+ "model": "llama3:instruct",
+ "cards": {
+  "511890": {
+   "text": "Quinn Wolcott ranked 1 of 90 umpires by accuracy in 2023. Across 29 games and 4,364 called pitches, 94.8% of their calls matched the measured strike zone, about 7.8 missed calls per game. On close pitches near the edge of the zone they were right 79.1% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "573596": {
+   "text": "Pat Hoberg ranked 2 of 90 umpires by accuracy in 2023. Across 29 games and 4,707 called pitches, 94.5% of their calls matched the measured strike zone, about 8.9 missed calls per game. On close pitches near the edge of the zone they were right 78.7% of the time. Their zone leaned toward hitters, with 2.1 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts their accuracy showed a similar lean, with 2.6 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "605673": {
+   "text": "Alex Tosi ranked 3 of 90 umpires by accuracy in 2023. Across 32 games and 5,000 called pitches, 94.1% of their calls matched the measured strike zone, about 9.3 missed calls per game. On close pitches near the edge of the zone they were right 76.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "605674": {
+   "text": "Ryan Wills ranked 4 of 90 umpires by accuracy in 2023. Across 33 games and 5,116 called pitches, 94.0% of their calls matched the measured strike zone, about 9.3 missed calls per game. On close pitches near the edge of the zone they were right 76.1% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "596740": {
+   "text": "Jansen Visconti ranked 5 of 90 umpires by accuracy in 2023. Across 28 games and 4,404 called pitches, 94.0% of their calls matched the measured strike zone, about 9.5 missed calls per game. On close pitches near the edge of the zone they were right 77.0% of the time. Their zone leaned toward hitters, with 0.8 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "658292": {
+   "text": "Derek Thomas ranked 6 of 90 umpires by accuracy in 2023. Across 19 games and 2,911 called pitches, 93.9% of their calls matched the measured strike zone, about 9.3 missed calls per game. On close pitches near the edge of the zone they were right 74.5% of the time. Their zone leaned toward hitters, with 2.2 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.7 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "503586": {
+   "text": "Tripp Gibson ranked 7 of 90 umpires by accuracy in 2023. Across 29 games and 4,459 called pitches, 93.9% of their calls matched the measured strike zone, about 9.4 missed calls per game. On close pitches near the edge of the zone they were right 75.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "484198": {
+   "text": "Alan Porter ranked 8 of 90 umpires by accuracy in 2023. Across 31 games and 4,648 called pitches, 93.9% of their calls matched the measured strike zone, about 9.2 missed calls per game. On close pitches near the edge of the zone they were right 75.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "573769": {
+   "text": "Jeremy Riggs ranked 9 of 90 umpires by accuracy in 2023. Across 24 games and 3,739 called pitches, 93.8% of their calls matched the measured strike zone, about 9.6 missed calls per game. On close pitches near the edge of the zone they were right 73.9% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 3.0 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "482631": {
+   "text": "Mike Estabrook ranked 10 of 90 umpires by accuracy in 2023. Across 29 games and 4,713 called pitches, 93.7% of their calls matched the measured strike zone, about 10.2 missed calls per game. On close pitches near the edge of the zone they were right 75.9% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "544728": {
+   "text": "Nic Lentz ranked 11 of 90 umpires by accuracy in 2023. Across 31 games and 4,613 called pitches, 93.7% of their calls matched the measured strike zone, about 9.4 missed calls per game. On close pitches near the edge of the zone they were right 75.3% of the time. Their zone leaned toward hitters, with 1.1 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "664263": {
+   "text": "Edwin Jimenez ranked 12 of 90 umpires by accuracy in 2023. Across 18 games and 2,699 called pitches, 93.7% of their calls matched the measured strike zone, about 9.5 missed calls per game. On close pitches near the edge of the zone they were right 75.9% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.0 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "596805": {
+   "text": "John Libka ranked 13 of 90 umpires by accuracy in 2023. Across 31 games and 4,711 called pitches, 93.7% of their calls matched the measured strike zone, about 9.6 missed calls per game. On close pitches near the edge of the zone they were right 74.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "605672": {
+   "text": "Jeremie Rehak ranked 14 of 90 umpires by accuracy in 2023. Across 28 games and 4,405 called pitches, 93.6% of their calls matched the measured strike zone, about 10.1 missed calls per game. On close pitches near the edge of the zone they were right 75.2% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.9 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "503493": {
+   "text": "Sean Barber ranked 15 of 90 umpires by accuracy in 2023. Across 31 games and 4,636 called pitches, 93.6% of their calls matched the measured strike zone, about 9.6 missed calls per game. On close pitches near the edge of the zone they were right 74.2% of the time. Their zone leaned toward hitters, with 1.5 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.9 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "608158": {
+   "text": "Nate Tomlinson ranked 16 of 90 umpires by accuracy in 2023. Across 35 games and 5,650 called pitches, 93.6% of their calls matched the measured strike zone, about 10.3 missed calls per game. On close pitches near the edge of the zone they were right 75.1% of the time. Their zone leaned toward hitters, with 1.0 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "665576": {
+   "text": "Brock Ballou ranked 17 of 90 umpires by accuracy in 2023. Across 16 games and 2,507 called pitches, 93.6% of their calls matched the measured strike zone, about 10.1 missed calls per game. On close pitches near the edge of the zone they were right 75.8% of the time. Their zone leaned toward hitters, with 1.2 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "489985": {
+   "text": "Chad Whitson ranked 18 of 90 umpires by accuracy in 2023. Across 23 games and 3,508 called pitches, 93.6% of their calls matched the measured strike zone, about 9.8 missed calls per game. On close pitches near the edge of the zone they were right 74.0% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "503077": {
+   "text": "Adam Hamari ranked 19 of 90 umpires by accuracy in 2023. Across 31 games and 4,705 called pitches, 93.5% of their calls matched the measured strike zone, about 9.8 missed calls per game. On close pitches near the edge of the zone they were right 75.6% of the time. Their zone leaned toward hitters, with 0.6 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "608093": {
+   "text": "Junior Valentine ranked 20 of 90 umpires by accuracy in 2023. Across 32 games and 4,976 called pitches, 93.5% of their calls matched the measured strike zone, about 10.1 missed calls per game. On close pitches near the edge of the zone they were right 75.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "598411": {
+   "text": "Nestor Ceja ranked 21 of 90 umpires by accuracy in 2023. Across 32 games and 4,835 called pitches, 93.5% of their calls matched the measured strike zone, about 9.8 missed calls per game. On close pitches near the edge of the zone they were right 75.0% of the time. Their zone leaned toward hitters, with 0.6 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.3 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "623945": {
+   "text": "Alex MacKay ranked 22 of 90 umpires by accuracy in 2023. Across 19 games and 2,939 called pitches, 93.5% of their calls matched the measured strike zone, about 10.1 missed calls per game. On close pitches near the edge of the zone they were right 73.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 3.3 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "521251": {
+   "text": "Ben May ranked 23 of 90 umpires by accuracy in 2023. Across 29 games and 4,576 called pitches, 93.5% of their calls matched the measured strike zone, about 10.3 missed calls per game. On close pitches near the edge of the zone they were right 73.9% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "554242": {
+   "text": "Edwin Moscoso ranked 24 of 90 umpires by accuracy in 2023. Across 33 games and 5,185 called pitches, 93.5% of their calls matched the measured strike zone, about 10.3 missed calls per game. On close pitches near the edge of the zone they were right 75.1% of the time. Their zone leaned toward hitters, with 1.8 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427013": {
+   "text": "Lance Barksdale ranked 25 of 90 umpires by accuracy in 2023. Across 29 games and 4,465 called pitches, 93.4% of their calls matched the measured strike zone, about 10.2 missed calls per game. On close pitches near the edge of the zone they were right 74.4% of the time. Their zone leaned toward hitters, with 1.3 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.4 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "644760": {
+   "text": "Adam Beck ranked 26 of 90 umpires by accuracy in 2023. Across 29 games and 4,198 called pitches, 93.4% of their calls matched the measured strike zone, about 9.6 missed calls per game. On close pitches near the edge of the zone they were right 73.2% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "504381": {
+   "text": "Will Little ranked 27 of 90 umpires by accuracy in 2023. Across 30 games and 4,890 called pitches, 93.3% of their calls matched the measured strike zone, about 10.9 missed calls per game. On close pitches near the edge of the zone they were right 74.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427197": {
+   "text": "Chris Guccione ranked 28 of 90 umpires by accuracy in 2023. Across 31 games and 4,529 called pitches, 93.2% of their calls matched the measured strike zone, about 9.9 missed calls per game. On close pitches near the edge of the zone they were right 73.8% of the time. Their zone leaned toward hitters, with 1.0 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.0 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "658082": {
+   "text": "Jacob Metz ranked 29 of 90 umpires by accuracy in 2023. Across 12 games and 1,858 called pitches, 93.2% of their calls matched the measured strike zone, about 10.5 missed calls per game. On close pitches near the edge of the zone they were right 73.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "429805": {
+   "text": "Todd Tichenor ranked 30 of 90 umpires by accuracy in 2023. Across 29 games and 4,343 called pitches, 93.1% of their calls matched the measured strike zone, about 10.3 missed calls per game. On close pitches near the edge of the zone they were right 75.3% of the time. Their zone leaned toward hitters, with 1.7 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427413": {
+   "text": "Tony Randazzo ranked 31 of 90 umpires by accuracy in 2023. Across 21 games and 3,175 called pitches, 93.1% of their calls matched the measured strike zone, about 10.4 missed calls per game. On close pitches near the edge of the zone they were right 74.2% of the time. Their zone leaned toward pitchers, with 1.2 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 4.3 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427533": {
+   "text": "Mark Wegner ranked 32 of 90 umpires by accuracy in 2023. Across 25 games and 4,029 called pitches, 93.1% of their calls matched the measured strike zone, about 11.1 missed calls per game. On close pitches near the edge of the zone they were right 74.3% of the time. Their zone leaned toward hitters, with 2.5 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.7 fewer strikes per 100 pitches than expected and on three-ball counts they called 2.8 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "575629": {
+   "text": "Shane Livensparger ranked 33 of 90 umpires by accuracy in 2023. Across 29 games and 4,360 called pitches, 93.1% of their calls matched the measured strike zone, about 10.3 missed calls per game. On close pitches near the edge of the zone they were right 72.9% of the time. Their zone leaned toward hitters, with 1.0 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "483630": {
+   "text": "John Tumpane ranked 34 of 90 umpires by accuracy in 2023. Across 29 games and 4,499 called pitches, 93.1% of their calls matched the measured strike zone, about 10.7 missed calls per game. On close pitches near the edge of the zone they were right 73.6% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.7 more strikes per 100 pitches than expected and on three-ball counts they called 2.0 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "521051": {
+   "text": "Nick Mahrley ranked 35 of 90 umpires by accuracy in 2023. Across 31 games and 4,724 called pitches, 93.0% of their calls matched the measured strike zone, about 10.7 missed calls per game. On close pitches near the edge of the zone they were right 74.3% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427286": {
+   "text": "Brian Knight ranked 36 of 90 umpires by accuracy in 2023. Across 28 games and 4,208 called pitches, 92.9% of their calls matched the measured strike zone, about 10.6 missed calls per game. On close pitches near the edge of the zone they were right 73.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 1.9 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "483919": {
+   "text": "Mark Ripperger ranked 37 of 90 umpires by accuracy in 2023. Across 29 games and 4,447 called pitches, 92.9% of their calls matched the measured strike zone, about 10.8 missed calls per game. On close pitches near the edge of the zone they were right 73.7% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427362": {
+   "text": "Jeff Nelson ranked 38 of 90 umpires by accuracy in 2023. Across 30 games and 4,700 called pitches, 92.9% of their calls matched the measured strike zone, about 11.1 missed calls per game. On close pitches near the edge of the zone they were right 74.2% of the time. Their zone leaned toward pitchers, with 1.5 more strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.7 more strikes per 100 pitches than expected and on three-ball counts they called 1.5 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "594151": {
+   "text": "Ramon De Jesus ranked 39 of 90 umpires by accuracy in 2023. Across 29 games and 4,587 called pitches, 92.9% of their calls matched the measured strike zone, about 11.2 missed calls per game. On close pitches near the edge of the zone they were right 71.9% of the time. Their zone leaned toward pitchers, with 1.2 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "521889": {
+   "text": "Stu Scheurwater ranked 40 of 90 umpires by accuracy in 2023. Across 29 games and 4,275 called pitches, 92.9% of their calls matched the measured strike zone, about 10.5 missed calls per game. On close pitches near the edge of the zone they were right 73.4% of the time. Their zone leaned toward pitchers, with 0.6 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427554": {
+   "text": "Jim Wolf ranked 41 of 90 umpires by accuracy in 2023. Across 30 games and 4,640 called pitches, 92.9% of their calls matched the measured strike zone, about 11.0 missed calls per game. On close pitches near the edge of the zone they were right 74.2% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "596809": {
+   "text": "Ryan Additon ranked 42 of 90 umpires by accuracy in 2023. Across 29 games and 4,482 called pitches, 92.9% of their calls matched the measured strike zone, about 11.0 missed calls per game. On close pitches near the edge of the zone they were right 73.1% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427093": {
+   "text": "Phil Cuzzi ranked 43 of 90 umpires by accuracy in 2023. Across 30 games and 4,440 called pitches, 92.8% of their calls matched the measured strike zone, about 10.6 missed calls per game. On close pitches near the edge of the zone they were right 71.8% of the time. Their zone leaned toward pitchers, with 1.1 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "490319": {
+   "text": "Jordan Baker ranked 44 of 90 umpires by accuracy in 2023. Across 26 games and 4,240 called pitches, 92.8% of their calls matched the measured strike zone, about 11.7 missed calls per game. On close pitches near the edge of the zone they were right 72.5% of the time. Their zone leaned toward hitters, with 1.1 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.5 fewer strikes per 100 pitches than expected and on three-ball counts they called 2.4 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "483564": {
+   "text": "Dan Bellino ranked 45 of 90 umpires by accuracy in 2023. Across 32 games and 5,077 called pitches, 92.8% of their calls matched the measured strike zone, about 11.4 missed calls per game. On close pitches near the edge of the zone they were right 72.5% of the time. Their zone leaned toward hitters, with 1.5 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.1 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "482641": {
+   "text": "Adrian Johnson ranked 46 of 90 umpires by accuracy in 2023. Across 30 games and 4,603 called pitches, 92.8% of their calls matched the measured strike zone, about 11.1 missed calls per game. On close pitches near the edge of the zone they were right 73.3% of the time. Their zone leaned toward hitters, with 3.1 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 2.0 fewer strikes per 100 pitches than expected and on three-ball counts they called 4.5 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "484499": {
+   "text": "Manny Gonzalez ranked 47 of 90 umpires by accuracy in 2023. Across 31 games and 4,734 called pitches, 92.7% of their calls matched the measured strike zone, about 11.1 missed calls per game. On close pitches near the edge of the zone they were right 73.4% of the time. Their zone leaned toward pitchers, with 0.6 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "503490": {
+   "text": "Chris Segal ranked 48 of 90 umpires by accuracy in 2023. Across 30 games and 4,518 called pitches, 92.7% of their calls matched the measured strike zone, about 11.0 missed calls per game. On close pitches near the edge of the zone they were right 72.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427243": {
+   "text": "Marvin Hudson ranked 49 of 90 umpires by accuracy in 2023. Across 29 games and 4,562 called pitches, 92.7% of their calls matched the measured strike zone, about 11.6 missed calls per game. On close pitches near the edge of the zone they were right 72.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "483912": {
+   "text": "Mike Muchlinski ranked 50 of 90 umpires by accuracy in 2023. Across 30 games and 4,767 called pitches, 92.6% of their calls matched the measured strike zone, about 11.7 missed calls per game. On close pitches near the edge of the zone they were right 72.2% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 3.1 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "428442": {
+   "text": "James Hoye ranked 51 of 90 umpires by accuracy in 2023. Across 31 games and 4,747 called pitches, 92.6% of their calls matched the measured strike zone, about 11.3 missed calls per game. On close pitches near the edge of the zone they were right 72.9% of the time. Their zone leaned toward hitters, with 1.5 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.4 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "623949": {
+   "text": "Clint Vondrak ranked 52 of 90 umpires by accuracy in 2023. Across 33 games and 5,054 called pitches, 92.6% of their calls matched the measured strike zone, about 11.3 missed calls per game. On close pitches near the edge of the zone they were right 71.3% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "547380": {
+   "text": "Carlos Torres ranked 53 of 90 umpires by accuracy in 2023. Across 30 games and 4,703 called pitches, 92.6% of their calls matched the measured strike zone, about 11.6 missed calls per game. On close pitches near the edge of the zone they were right 72.9% of the time. Their zone leaned toward hitters, with 0.7 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "431232": {
+   "text": "Chad Fairchild ranked 54 of 90 umpires by accuracy in 2023. Across 31 games and 4,810 called pitches, 92.6% of their calls matched the measured strike zone, about 11.5 missed calls per game. On close pitches near the edge of the zone they were right 73.5% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427344": {
+   "text": "Bill Miller ranked 55 of 90 umpires by accuracy in 2023. Across 32 games and 4,608 called pitches, 92.6% of their calls matched the measured strike zone, about 10.7 missed calls per game. On close pitches near the edge of the zone they were right 71.8% of the time. Their zone leaned toward pitchers, with 2.8 more strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 2.4 more strikes per 100 pitches than expected and on three-ball counts they called 1.6 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "482663": {
+   "text": "David Rackley ranked 56 of 90 umpires by accuracy in 2023. Across 32 games and 4,984 called pitches, 92.6% of their calls matched the measured strike zone, about 11.6 missed calls per game. On close pitches near the edge of the zone they were right 72.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.7 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "665297": {
+   "text": "Tom Hanahan ranked 57 of 90 umpires by accuracy in 2023. Across 16 games and 2,464 called pitches, 92.5% of their calls matched the measured strike zone, about 11.5 missed calls per game. On close pitches near the edge of the zone they were right 72.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "483569": {
+   "text": "Vic Carapazza ranked 58 of 90 umpires by accuracy in 2023. Across 32 games and 5,042 called pitches, 92.5% of their calls matched the measured strike zone, about 11.8 missed calls per game. On close pitches near the edge of the zone they were right 71.3% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.1 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "623938": {
+   "text": "Erich Bacchus ranked 59 of 90 umpires by accuracy in 2023. Across 30 games and 4,583 called pitches, 92.5% of their calls matched the measured strike zone, about 11.4 missed calls per game. On close pitches near the edge of the zone they were right 72.6% of the time. Their zone leaned toward pitchers, with 1.1 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427299": {
+   "text": "Jerry Layne ranked 60 of 90 umpires by accuracy in 2023. Across 14 games and 2,162 called pitches, 92.5% of their calls matched the measured strike zone, about 11.6 missed calls per game. On close pitches near the edge of the zone they were right 72.1% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "484183": {
+   "text": "Cory Blaser ranked 61 of 90 umpires by accuracy in 2023. Across 25 games and 3,828 called pitches, 92.5% of their calls matched the measured strike zone, about 11.5 missed calls per game. On close pitches near the edge of the zone they were right 72.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 4.1 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "605670": {
+   "text": "Dan Merzel ranked 62 of 90 umpires by accuracy in 2023. Across 30 games and 4,364 called pitches, 92.5% of their calls matched the measured strike zone, about 10.9 missed calls per game. On close pitches near the edge of the zone they were right 71.6% of the time. Their zone leaned toward pitchers, with 0.7 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427129": {
+   "text": "Bruce Dreckman ranked 63 of 90 umpires by accuracy in 2023. Across 30 games and 4,454 called pitches, 92.5% of their calls matched the measured strike zone, about 11.2 missed calls per game. On close pitches near the edge of the zone they were right 70.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.9 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "607884": {
+   "text": "Paul Clemons ranked 64 of 90 umpires by accuracy in 2023. Across 9 games and 1,367 called pitches, 92.4% of their calls matched the measured strike zone, about 11.6 missed calls per game. On close pitches near the edge of the zone they were right 71.0% of the time. Their zone leaned toward hitters, with 1.2 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 5.4 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "621660": {
+   "text": "Emil Jimenez ranked 65 of 90 umpires by accuracy in 2023. Across 27 games and 4,097 called pitches, 92.4% of their calls matched the measured strike zone, about 11.6 missed calls per game. On close pitches near the edge of the zone they were right 70.8% of the time. Their zone leaned toward pitchers, with 1.2 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 1.9 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "639723": {
+   "text": "Brennan Miller ranked 66 of 90 umpires by accuracy in 2023. Across 28 games and 4,230 called pitches, 92.3% of their calls matched the measured strike zone, about 11.6 missed calls per game. On close pitches near the edge of the zone they were right 72.2% of the time. Their zone leaned toward hitters, with 0.7 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "605671": {
+   "text": "Charlie Ramos ranked 67 of 90 umpires by accuracy in 2023. Across 27 games and 4,151 called pitches, 92.3% of their calls matched the measured strike zone, about 11.8 missed calls per game. On close pitches near the edge of the zone they were right 72.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "577468": {
+   "text": "Roberto Ortiz ranked 68 of 90 umpires by accuracy in 2023. Across 29 games and 4,442 called pitches, 92.3% of their calls matched the measured strike zone, about 11.8 missed calls per game. On close pitches near the edge of the zone they were right 71.8% of the time. Their zone leaned toward pitchers, with 0.7 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "483561": {
+   "text": "Lance Barrett ranked 69 of 90 umpires by accuracy in 2023. Across 31 games and 4,768 called pitches, 92.3% of their calls matched the measured strike zone, about 11.9 missed calls per game. On close pitches near the edge of the zone they were right 71.4% of the time. Their zone leaned toward pitchers, with 2.2 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.5 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427128": {
+   "text": "Rob Drake ranked 70 of 90 umpires by accuracy in 2023. Across 28 games and 4,408 called pitches, 92.2% of their calls matched the measured strike zone, about 12.2 missed calls per game. On close pitches near the edge of the zone they were right 72.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "573597": {
+   "text": "Gabe Morales ranked 71 of 90 umpires by accuracy in 2023. Across 29 games and 4,256 called pitches, 92.2% of their calls matched the measured strike zone, about 11.4 missed calls per game. On close pitches near the edge of the zone they were right 71.6% of the time. Their zone leaned toward pitchers, with 1.8 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.6 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "623946": {
+   "text": "Malachi Moore ranked 72 of 90 umpires by accuracy in 2023. Across 29 games and 4,633 called pitches, 92.2% of their calls matched the measured strike zone, about 12.5 missed calls per game. On close pitches near the edge of the zone they were right 71.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "545402": {
+   "text": "John Bacon ranked 73 of 90 umpires by accuracy in 2023. Across 9 games and 1,428 called pitches, 92.2% of their calls matched the measured strike zone, about 12.4 missed calls per game. On close pitches near the edge of the zone they were right 76.2% of the time. Their zone leaned toward hitters, with 1.6 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427053": {
+   "text": "Mark Carlson ranked 74 of 90 umpires by accuracy in 2023. Across 28 games and 4,339 called pitches, 92.1% of their calls matched the measured strike zone, about 12.2 missed calls per game. On close pitches near the edge of the zone they were right 70.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427315": {
+   "text": "Alfonso M\u00e1rquez ranked 75 of 90 umpires by accuracy in 2023. Across 29 games and 4,589 called pitches, 92.1% of their calls matched the measured strike zone, about 12.5 missed calls per game. On close pitches near the edge of the zone they were right 71.7% of the time. Their zone leaned toward hitters, with 0.7 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.2 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427248": {
+   "text": "Dan Iassogna ranked 76 of 90 umpires by accuracy in 2023. Across 30 games and 4,822 called pitches, 92.1% of their calls matched the measured strike zone, about 12.8 missed calls per game. On close pitches near the edge of the zone they were right 71.5% of the time. Their zone leaned toward pitchers, with 0.6 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "482666": {
+   "text": "D.J. Reyburn ranked 77 of 90 umpires by accuracy in 2023. Across 32 games and 5,014 called pitches, 92.0% of their calls matched the measured strike zone, about 12.5 missed calls per game. On close pitches near the edge of the zone they were right 69.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427164": {
+   "text": "Andy Fletcher ranked 78 of 90 umpires by accuracy in 2023. Across 30 games and 4,703 called pitches, 92.0% of their calls matched the measured strike zone, about 12.5 missed calls per game. On close pitches near the edge of the zone they were right 71.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427113": {
+   "text": "Laz Diaz ranked 79 of 90 umpires by accuracy in 2023. Across 21 games and 3,064 called pitches, 91.9% of their calls matched the measured strike zone, about 11.8 missed calls per game. On close pitches near the edge of the zone they were right 71.4% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 1.5 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "503502": {
+   "text": "Ryan Blakney ranked 80 of 90 umpires by accuracy in 2023. Across 29 games and 4,507 called pitches, 91.8% of their calls matched the measured strike zone, about 12.7 missed calls per game. On close pitches near the edge of the zone they were right 69.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.3 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427144": {
+   "text": "Paul Emmel ranked 81 of 90 umpires by accuracy in 2023. Across 10 games and 1,658 called pitches, 91.8% of their calls matched the measured strike zone, about 13.6 missed calls per game. On close pitches near the edge of the zone they were right 71.6% of the time. Their zone leaned toward hitters, with 1.4 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427366": {
+   "text": "Brian O'Nora ranked 82 of 90 umpires by accuracy in 2023. Across 32 games and 4,800 called pitches, 91.8% of their calls matched the measured strike zone, about 12.3 missed calls per game. On close pitches near the edge of the zone they were right 68.9% of the time. Their zone leaned toward pitchers, with 0.7 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "665281": {
+   "text": "Brian Walsh ranked 83 of 90 umpires by accuracy in 2023. Across 14 games and 2,166 called pitches, 91.7% of their calls matched the measured strike zone, about 12.9 missed calls per game. On close pitches near the edge of the zone they were right 71.6% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427139": {
+   "text": "Doug Eddings ranked 84 of 90 umpires by accuracy in 2023. Across 31 games and 4,637 called pitches, 91.6% of their calls matched the measured strike zone, about 12.5 missed calls per game. On close pitches near the edge of the zone they were right 69.9% of the time. Their zone leaned toward pitchers, with 4.0 more strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.7 more strikes per 100 pitches than expected and on three-ball counts they called 3.4 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427292": {
+   "text": "Ron Kulpa ranked 85 of 90 umpires by accuracy in 2023. Across 25 games and 3,847 called pitches, 91.6% of their calls matched the measured strike zone, about 13.0 missed calls per game. On close pitches near the edge of the zone they were right 69.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427044": {
+   "text": "CB Bucknor ranked 86 of 90 umpires by accuracy in 2023. Across 26 games and 4,124 called pitches, 91.3% of their calls matched the measured strike zone, about 13.8 missed calls per game. On close pitches near the edge of the zone they were right 70.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.5 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427520": {
+   "text": "Larry Vanover ranked 87 of 90 umpires by accuracy in 2023. Across 11 games and 1,866 called pitches, 91.2% of their calls matched the measured strike zone, about 14.9 missed calls per game. On close pitches near the edge of the zone they were right 66.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427537": {
+   "text": "Hunter Wendelstedt ranked 88 of 90 umpires by accuracy in 2023. Across 28 games and 4,356 called pitches, 91.1% of their calls matched the measured strike zone, about 13.9 missed calls per game. On close pitches near the edge of the zone they were right 69.1% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427220": {
+   "text": "Angel Hernandez ranked 89 of 90 umpires by accuracy in 2023. Across 11 games and 1,753 called pitches, 90.7% of their calls matched the measured strike zone, about 14.8 missed calls per game. On close pitches near the edge of the zone they were right 68.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "482608": {
+   "text": "Scott Barry ranked 90 of 90 umpires by accuracy in 2023. Across 11 games and 1,604 called pitches, 90.1% of their calls matched the measured strike zone, about 14.5 missed calls per game. On close pitches near the edge of the zone they were right 65.0% of the time. Their zone leaned toward pitchers, with 1.2 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  }
+ }
+}

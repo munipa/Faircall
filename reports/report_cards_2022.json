@@ -1,0 +1,366 @@
+{
+ "season": 2022,
+ "model": "llama3:instruct",
+ "cards": {
+  "605672": {
+   "text": "Jeremie Rehak ranked 1 of 90 umpires by accuracy in 2022. Across 26 games and 3,892 called pitches, 94.3% of their calls matched the measured strike zone, about 8.5 missed calls per game. On close pitches near the edge of the zone they were right 77.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.0 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "573596": {
+   "text": "Pat Hoberg ranked 2 of 90 umpires by accuracy in 2022. Across 29 games and 4,270 called pitches, 93.8% of their calls matched the measured strike zone, about 9.1 missed calls per game. On close pitches near the edge of the zone they were right 74.7% of the time. Their zone leaned toward hitters, with 0.7 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "503586": {
+   "text": "Tripp Gibson ranked 3 of 90 umpires by accuracy in 2022. Across 31 games and 4,755 called pitches, 93.8% of their calls matched the measured strike zone, about 9.5 missed calls per game. On close pitches near the edge of the zone they were right 73.5% of the time. Their zone leaned toward hitters, with 1.0 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "575629": {
+   "text": "Shane Livensparger ranked 4 of 90 umpires by accuracy in 2022. Across 36 games and 5,451 called pitches, 93.6% of their calls matched the measured strike zone, about 9.7 missed calls per game. On close pitches near the edge of the zone they were right 74.5% of the time. Their zone leaned toward hitters, with 1.4 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "504381": {
+   "text": "Will Little ranked 5 of 90 umpires by accuracy in 2022. Across 29 games and 4,394 called pitches, 93.6% of their calls matched the measured strike zone, about 9.7 missed calls per game. On close pitches near the edge of the zone they were right 75.1% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "605673": {
+   "text": "Alex Tosi ranked 6 of 90 umpires by accuracy in 2022. Across 22 games and 3,483 called pitches, 93.6% of their calls matched the measured strike zone, about 10.2 missed calls per game. On close pitches near the edge of the zone they were right 75.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "483919": {
+   "text": "Mark Ripperger ranked 7 of 90 umpires by accuracy in 2022. Across 30 games and 4,502 called pitches, 93.6% of their calls matched the measured strike zone, about 9.7 missed calls per game. On close pitches near the edge of the zone they were right 74.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427533": {
+   "text": "Mark Wegner ranked 8 of 90 umpires by accuracy in 2022. Across 22 games and 3,399 called pitches, 93.6% of their calls matched the measured strike zone, about 10.0 missed calls per game. On close pitches near the edge of the zone they were right 75.6% of the time. Their zone leaned toward hitters, with 1.3 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 3.4 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "483564": {
+   "text": "Dan Bellino ranked 9 of 90 umpires by accuracy in 2022. Across 32 games and 4,858 called pitches, 93.5% of their calls matched the measured strike zone, about 9.8 missed calls per game. On close pitches near the edge of the zone they were right 73.6% of the time. Their zone leaned toward hitters, with 0.7 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "665576": {
+   "text": "Brock Ballou ranked 10 of 90 umpires by accuracy in 2022. Across 7 games and 1,100 called pitches, 93.5% of their calls matched the measured strike zone, about 10.3 missed calls per game. On close pitches near the edge of the zone they were right 72.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. However, on two-strike counts they tended to call more strikes than expected, by 2.4 per 100 pitches, and on three-ball counts they called 1.7 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "482663": {
+   "text": "David Rackley ranked 11 of 90 umpires by accuracy in 2022. Across 28 games and 4,129 called pitches, 93.3% of their calls matched the measured strike zone, about 9.9 missed calls per game. On close pitches near the edge of the zone they were right 73.1% of the time. Their zone leaned toward hitters, with 0.7 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "544728": {
+   "text": "Nic Lentz ranked 12 of 90 umpires by accuracy in 2022. Across 31 games and 4,484 called pitches, 93.3% of their calls matched the measured strike zone, about 9.7 missed calls per game. On close pitches near the edge of the zone they were right 73.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427013": {
+   "text": "Lance Barksdale ranked 13 of 90 umpires by accuracy in 2022. Across 27 games and 4,087 called pitches, 93.3% of their calls matched the measured strike zone, about 10.1 missed calls per game. On close pitches near the edge of the zone they were right 75.9% of the time. Their zone leaned toward hitters, with 1.2 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "596805": {
+   "text": "John Libka ranked 14 of 90 umpires by accuracy in 2022. Across 32 games and 4,888 called pitches, 93.3% of their calls matched the measured strike zone, about 10.3 missed calls per game. On close pitches near the edge of the zone they were right 71.3% of the time. Their zone leaned toward hitters, with 0.7 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "511890": {
+   "text": "Quinn Wolcott ranked 15 of 90 umpires by accuracy in 2022. Across 25 games and 3,695 called pitches, 93.2% of their calls matched the measured strike zone, about 10.0 missed calls per game. On close pitches near the edge of the zone they were right 75.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "429805": {
+   "text": "Todd Tichenor ranked 16 of 90 umpires by accuracy in 2022. Across 25 games and 3,943 called pitches, 93.2% of their calls matched the measured strike zone, about 10.7 missed calls per game. On close pitches near the edge of the zone they were right 72.5% of the time. Their zone leaned toward hitters, with 1.8 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 1.7 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "483630": {
+   "text": "John Tumpane ranked 17 of 90 umpires by accuracy in 2022. Across 29 games and 4,474 called pitches, 93.2% of their calls matched the measured strike zone, about 10.4 missed calls per game. On close pitches near the edge of the zone they were right 73.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. However, on two-strike counts they tended to call more strikes than expected, by 2.2 per 100 pitches, and on three-ball counts they did so by 2.6 per 100 pitches.",
+   "source": "llm"
+  },
+  "605670": {
+   "text": "Dan Merzel ranked 18 of 90 umpires by accuracy in 2022. Across 32 games and 4,737 called pitches, 93.2% of their calls matched the measured strike zone, about 10.1 missed calls per game. On close pitches near the edge of the zone they were right 73.6% of the time. Their zone leaned toward pitchers, with 0.8 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "503077": {
+   "text": "Adam Hamari ranked 19 of 90 umpires by accuracy in 2022. Across 31 games and 4,556 called pitches, 93.2% of their calls matched the measured strike zone, about 10.0 missed calls per game. On close pitches near the edge of the zone they were right 72.6% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "644760": {
+   "text": "Adam Beck ranked 20 of 90 umpires by accuracy in 2022. Across 33 games and 4,920 called pitches, 93.2% of their calls matched the measured strike zone, about 10.2 missed calls per game. On close pitches near the edge of the zone they were right 72.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "503493": {
+   "text": "Sean Barber ranked 21 of 90 umpires by accuracy in 2022. Across 30 games and 4,462 called pitches, 93.1% of their calls matched the measured strike zone, about 10.3 missed calls per game. On close pitches near the edge of the zone they were right 74.3% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "554242": {
+   "text": "Edwin Moscoso ranked 22 of 90 umpires by accuracy in 2022. Across 35 games and 5,486 called pitches, 93.1% of their calls matched the measured strike zone, about 10.9 missed calls per game. On close pitches near the edge of the zone they were right 72.6% of the time. Their zone leaned toward hitters, with 1.6 fewer strikes per 100 pitches than expected for the same pitches, and this trend continued on three-ball counts where they also called 1.6 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427286": {
+   "text": "Brian Knight ranked 23 of 90 umpires by accuracy in 2022. Across 28 games and 4,296 called pitches, 93.0% of their calls matched the measured strike zone, about 10.7 missed calls per game. On close pitches near the edge of the zone they were right 71.5% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "503502": {
+   "text": "Ryan Blakney ranked 24 of 90 umpires by accuracy in 2022. Across 32 games and 4,862 called pitches, 93.0% of their calls matched the measured strike zone, about 10.6 missed calls per game. On close pitches near the edge of the zone they were right 72.9% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.6 more strikes per 100 pitches than expected and on three-ball counts they called 2.3 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "490319": {
+   "text": "Jordan Baker ranked 25 of 90 umpires by accuracy in 2022. Across 32 games and 4,951 called pitches, 93.0% of their calls matched the measured strike zone, about 10.9 missed calls per game. On close pitches near the edge of the zone they were right 73.3% of the time. Their zone leaned toward hitters, with 1.0 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 1.7 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "483569": {
+   "text": "Vic Carapazza ranked 26 of 90 umpires by accuracy in 2022. Across 29 games and 4,537 called pitches, 92.9% of their calls matched the measured strike zone, about 11.0 missed calls per game. On close pitches near the edge of the zone they were right 72.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "608093": {
+   "text": "Junior Valentine ranked 27 of 90 umpires by accuracy in 2022. Across 36 games and 5,227 called pitches, 92.9% of their calls matched the measured strike zone, about 10.3 missed calls per game. On close pitches near the edge of the zone they were right 70.8% of the time. Their zone leaned toward pitchers, with 1.5 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 3.2 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427315": {
+   "text": "Alfonso M\u00e1rquez ranked 28 of 90 umpires by accuracy in 2022. Across 27 games and 4,197 called pitches, 92.9% of their calls matched the measured strike zone, about 11.1 missed calls per game. On close pitches near the edge of the zone they were right 73.8% of the time. Their zone leaned toward hitters, with 1.7 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 2.3 fewer strikes per 100 pitches than expected and on three-ball counts they called 4.1 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "573769": {
+   "text": "Jeremy Riggs ranked 29 of 90 umpires by accuracy in 2022. Across 29 games and 4,181 called pitches, 92.9% of their calls matched the measured strike zone, about 10.3 missed calls per game. On close pitches near the edge of the zone they were right 74.2% of the time. Their zone leaned toward pitchers, with 1.1 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "596740": {
+   "text": "Jansen Visconti ranked 30 of 90 umpires by accuracy in 2022. Across 30 games and 4,692 called pitches, 92.9% of their calls matched the measured strike zone, about 11.2 missed calls per game. On close pitches near the edge of the zone they were right 72.0% of the time. Their zone leaned toward hitters, with 0.9 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "484198": {
+   "text": "Alan Porter ranked 31 of 90 umpires by accuracy in 2022. Across 29 games and 4,672 called pitches, 92.9% of their calls matched the measured strike zone, about 11.5 missed calls per game. On close pitches near the edge of the zone they were right 72.2% of the time. Their zone leaned toward hitters, with 2.5 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.7 fewer strikes per 100 pitches than expected and on three-ball counts they called 5.2 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "605674": {
+   "text": "Ryan Wills ranked 32 of 90 umpires by accuracy in 2022. Across 31 games and 4,810 called pitches, 92.8% of their calls matched the measured strike zone, about 11.1 missed calls per game. On close pitches near the edge of the zone they were right 71.9% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "431232": {
+   "text": "Chad Fairchild ranked 33 of 90 umpires by accuracy in 2022. Across 28 games and 4,204 called pitches, 92.8% of their calls matched the measured strike zone, about 10.8 missed calls per game. On close pitches near the edge of the zone they were right 71.2% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "484183": {
+   "text": "Cory Blaser ranked 34 of 90 umpires by accuracy in 2022. Across 30 games and 4,176 called pitches, 92.8% of their calls matched the measured strike zone, about 10.0 missed calls per game. On close pitches near the edge of the zone they were right 71.5% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "623938": {
+   "text": "Erich Bacchus ranked 35 of 90 umpires by accuracy in 2022. Across 29 games and 4,293 called pitches, 92.8% of their calls matched the measured strike zone, about 10.7 missed calls per game. On close pitches near the edge of the zone they were right 72.9% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "484499": {
+   "text": "Manny Gonzalez ranked 36 of 90 umpires by accuracy in 2022. Across 28 games and 4,390 called pitches, 92.8% of their calls matched the measured strike zone, about 11.3 missed calls per game. On close pitches near the edge of the zone they were right 72.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "489985": {
+   "text": "Chad Whitson ranked 37 of 90 umpires by accuracy in 2022. Across 29 games and 4,393 called pitches, 92.8% of their calls matched the measured strike zone, about 10.9 missed calls per game. On close pitches near the edge of the zone they were right 72.2% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "521251": {
+   "text": "Ben May ranked 38 of 90 umpires by accuracy in 2022. Across 30 games and 4,420 called pitches, 92.8% of their calls matched the measured strike zone, about 10.7 missed calls per game. On close pitches near the edge of the zone they were right 70.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427554": {
+   "text": "Jim Wolf ranked 39 of 90 umpires by accuracy in 2022. Across 17 games and 2,539 called pitches, 92.7% of their calls matched the measured strike zone, about 10.9 missed calls per game. On close pitches near the edge of the zone they were right 71.8% of the time. Their zone leaned toward pitchers, with 1.6 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427053": {
+   "text": "Mark Carlson ranked 40 of 90 umpires by accuracy in 2022. Across 30 games and 4,546 called pitches, 92.7% of their calls matched the measured strike zone, about 11.1 missed calls per game. On close pitches near the edge of the zone they were right 71.6% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "608158": {
+   "text": "Nate Tomlinson ranked 41 of 90 umpires by accuracy in 2022. Across 15 games and 2,265 called pitches, 92.6% of their calls matched the measured strike zone, about 11.1 missed calls per game. On close pitches near the edge of the zone they were right 70.9% of the time. Their zone leaned toward hitters, with 1.1 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.6 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427243": {
+   "text": "Marvin Hudson ranked 42 of 90 umpires by accuracy in 2022. Across 27 games and 4,257 called pitches, 92.6% of their calls matched the measured strike zone, about 11.6 missed calls per game. On close pitches near the edge of the zone they were right 72.3% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 1.5 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427093": {
+   "text": "Phil Cuzzi ranked 43 of 90 umpires by accuracy in 2022. Across 30 games and 4,413 called pitches, 92.6% of their calls matched the measured strike zone, about 10.9 missed calls per game. On close pitches near the edge of the zone they were right 70.7% of the time. Their zone leaned toward pitchers, with 2.2 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 3.3 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "482620": {
+   "text": "Chris Conroy ranked 44 of 90 umpires by accuracy in 2022. Across 30 games and 4,375 called pitches, 92.6% of their calls matched the measured strike zone, about 10.8 missed calls per game. On close pitches near the edge of the zone they were right 70.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "577468": {
+   "text": "Roberto Ortiz ranked 45 of 90 umpires by accuracy in 2022. Across 29 games and 4,332 called pitches, 92.5% of their calls matched the measured strike zone, about 11.1 missed calls per game. On close pitches near the edge of the zone they were right 71.4% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "482608": {
+   "text": "Scott Barry ranked 46 of 90 umpires by accuracy in 2022. Across 24 games and 3,633 called pitches, 92.5% of their calls matched the measured strike zone, about 11.3 missed calls per game. On close pitches near the edge of the zone they were right 72.4% of the time. Their zone leaned toward hitters, with 1.0 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "503490": {
+   "text": "Chris Segal ranked 47 of 90 umpires by accuracy in 2022. Across 33 games and 4,977 called pitches, 92.5% of their calls matched the measured strike zone, about 11.3 missed calls per game. On close pitches near the edge of the zone they were right 71.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "623949": {
+   "text": "Clint Vondrak ranked 48 of 90 umpires by accuracy in 2022. Across 29 games and 4,283 called pitches, 92.5% of their calls matched the measured strike zone, about 11.1 missed calls per game. On close pitches near the edge of the zone they were right 72.4% of the time. Their zone leaned toward hitters, with 0.9 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "598411": {
+   "text": "Nestor Ceja ranked 49 of 90 umpires by accuracy in 2022. Across 33 games and 4,920 called pitches, 92.5% of their calls matched the measured strike zone, about 11.2 missed calls per game. On close pitches near the edge of the zone they were right 71.5% of the time. Their zone lean was neutral, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "547380": {
+   "text": "Carlos Torres ranked 50 of 90 umpires by accuracy in 2022. Across 31 games and 4,764 called pitches, 92.4% of their calls matched the measured strike zone, about 11.6 missed calls per game. On close pitches near the edge of the zone they were right 72.7% of the time. Their zone leaned toward hitters, with 2.0 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427366": {
+   "text": "Brian O'Nora ranked 51 of 90 umpires by accuracy in 2022. Across 20 games and 2,941 called pitches, 92.4% of their calls matched the measured strike zone, about 11.2 missed calls per game. On close pitches near the edge of the zone they were right 73.0% of the time. Their zone leaned toward pitchers, with 1.9 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427344": {
+   "text": "Bill Miller ranked 52 of 90 umpires by accuracy in 2022. Across 32 games and 4,696 called pitches, 92.4% of their calls matched the measured strike zone, about 11.2 missed calls per game. On close pitches near the edge of the zone they were right 70.8% of the time. Their zone leaned toward pitchers, with 1.9 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427144": {
+   "text": "Paul Emmel ranked 53 of 90 umpires by accuracy in 2022. Across 28 games and 4,017 called pitches, 92.3% of their calls matched the measured strike zone, about 11.0 missed calls per game. On close pitches near the edge of the zone they were right 72.5% of the time. Their zone leaned toward hitters, with 0.7 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "521889": {
+   "text": "Stu Scheurwater ranked 54 of 90 umpires by accuracy in 2022. Across 28 games and 4,221 called pitches, 92.3% of their calls matched the measured strike zone, about 11.6 missed calls per game. On close pitches near the edge of the zone they were right 70.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 1.8 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "605671": {
+   "text": "Charlie Ramos ranked 55 of 90 umpires by accuracy in 2022. Across 23 games and 3,501 called pitches, 92.2% of their calls matched the measured strike zone, about 11.8 missed calls per game. On close pitches near the edge of the zone they were right 70.0% of the time. Their zone leaned toward hitters, with 1.1 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.9 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427220": {
+   "text": "Angel Hernandez ranked 56 of 90 umpires by accuracy in 2022. Across 29 games and 4,450 called pitches, 92.2% of their calls matched the measured strike zone, about 11.9 missed calls per game. On close pitches near the edge of the zone they were right 72.2% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "545402": {
+   "text": "John Bacon ranked 57 of 90 umpires by accuracy in 2022. Across 11 games and 1,803 called pitches, 92.2% of their calls matched the measured strike zone, about 12.8 missed calls per game. On close pitches near the edge of the zone they were right 71.1% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "482641": {
+   "text": "Adrian Johnson ranked 58 of 90 umpires by accuracy in 2022. Across 30 games and 4,596 called pitches, 92.1% of their calls matched the measured strike zone, about 12.0 missed calls per game. On close pitches near the edge of the zone they were right 72.5% of the time. Their zone leaned toward hitters, with 1.5 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.4 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "428442": {
+   "text": "James Hoye ranked 59 of 90 umpires by accuracy in 2022. Across 30 games and 4,430 called pitches, 92.1% of their calls matched the measured strike zone, about 11.6 missed calls per game. On close pitches near the edge of the zone they were right 71.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "521051": {
+   "text": "Nick Mahrley ranked 60 of 90 umpires by accuracy in 2022. Across 36 games and 5,486 called pitches, 92.1% of their calls matched the measured strike zone, about 12.0 missed calls per game. On close pitches near the edge of the zone they were right 71.0% of the time. Their zone leaned toward pitchers, with 1.9 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.6 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427197": {
+   "text": "Chris Guccione ranked 61 of 90 umpires by accuracy in 2022. Across 29 games and 4,622 called pitches, 92.1% of their calls matched the measured strike zone, about 12.6 missed calls per game. On close pitches near the edge of the zone they were right 68.8% of the time. Their zone leaned toward hitters, with 0.7 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "482631": {
+   "text": "Mike Estabrook ranked 62 of 90 umpires by accuracy in 2022. Across 12 games and 1,780 called pitches, 92.1% of their calls matched the measured strike zone, about 11.8 missed calls per game. On close pitches near the edge of the zone they were right 70.9% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "596809": {
+   "text": "Ryan Additon ranked 63 of 90 umpires by accuracy in 2022. Across 28 games and 4,249 called pitches, 92.0% of their calls matched the measured strike zone, about 12.1 missed calls per game. On close pitches near the edge of the zone they were right 70.0% of the time. Their zone leaned toward hitters, with 0.8 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427537": {
+   "text": "Hunter Wendelstedt ranked 64 of 90 umpires by accuracy in 2022. Across 28 games and 4,218 called pitches, 92.0% of their calls matched the measured strike zone, about 12.0 missed calls per game. On close pitches near the edge of the zone they were right 71.3% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 3.7 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "482666": {
+   "text": "D.J. Reyburn ranked 65 of 90 umpires by accuracy in 2022. Across 28 games and 4,180 called pitches, 92.0% of their calls matched the measured strike zone, about 11.9 missed calls per game. On close pitches near the edge of the zone they were right 70.1% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "594151": {
+   "text": "Ramon De Jesus ranked 66 of 90 umpires by accuracy in 2022. Across 29 games and 4,412 called pitches, 92.0% of their calls matched the measured strike zone, about 12.1 missed calls per game. On close pitches near the edge of the zone they were right 71.3% of the time. Their zone leaned toward pitchers, with 0.8 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "573597": {
+   "text": "Gabe Morales ranked 67 of 90 umpires by accuracy in 2022. Across 30 games and 4,725 called pitches, 92.0% of their calls matched the measured strike zone, about 12.6 missed calls per game. On close pitches near the edge of the zone they were right 71.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 1.6 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427129": {
+   "text": "Bruce Dreckman ranked 68 of 90 umpires by accuracy in 2022. Across 27 games and 3,997 called pitches, 92.0% of their calls matched the measured strike zone, about 11.8 missed calls per game. On close pitches near the edge of the zone they were right 71.2% of the time. Their zone leaned toward pitchers, with 0.8 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 1.7 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "639723": {
+   "text": "Brennan Miller ranked 69 of 90 umpires by accuracy in 2022. Across 15 games and 2,279 called pitches, 92.0% of their calls matched the measured strike zone, about 12.1 missed calls per game. On close pitches near the edge of the zone they were right 68.7% of the time. Their zone leaned toward hitters, with 1.0 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427362": {
+   "text": "Jeff Nelson ranked 70 of 90 umpires by accuracy in 2022. Across 26 games and 4,028 called pitches, 91.9% of their calls matched the measured strike zone, about 12.5 missed calls per game. On close pitches near the edge of the zone they were right 69.8% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427424": {
+   "text": "Jim Reynolds ranked 71 of 90 umpires by accuracy in 2022. Across 21 games and 3,195 called pitches, 91.8% of their calls matched the measured strike zone, about 12.5 missed calls per game. On close pitches near the edge of the zone they were right 72.5% of the time. Their zone leaned toward hitters, with 1.0 fewer strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "427520": {
+   "text": "Larry Vanover ranked 72 of 90 umpires by accuracy in 2022. Across 28 games and 4,162 called pitches, 91.8% of their calls matched the measured strike zone, about 12.2 missed calls per game. On close pitches near the edge of the zone they were right 70.7% of the time. Their zone leaned toward hitters, with 0.8 fewer strikes per 100 pitches than expected for the same pitches. Additionally, on two-strike counts they called 1.7 fewer strikes per 100 pitches than expected and on three-ball counts they called 2.4 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "483912": {
+   "text": "Mike Muchlinski ranked 73 of 90 umpires by accuracy in 2022. Across 27 games and 4,055 called pitches, 91.7% of their calls matched the measured strike zone, about 12.4 missed calls per game. On close pitches near the edge of the zone they were right 69.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427248": {
+   "text": "Dan Iassogna ranked 74 of 90 umpires by accuracy in 2022. Across 31 games and 4,687 called pitches, 91.6% of their calls matched the measured strike zone, about 12.7 missed calls per game. On close pitches near the edge of the zone they were right 69.5% of the time. Their zone leaned toward pitchers, with 1.0 more strikes per 100 pitches than expected for the same pitches.",
+   "source": "llm"
+  },
+  "483561": {
+   "text": "Lance Barrett ranked 75 of 90 umpires by accuracy in 2022. Across 29 games and 4,076 called pitches, 91.6% of their calls matched the measured strike zone, about 11.8 missed calls per game. On close pitches near the edge of the zone they were right 69.3% of the time. Their zone leaned toward pitchers, with 3.0 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 4.1 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427534": {
+   "text": "Bill Welke ranked 76 of 90 umpires by accuracy in 2022. Across 20 games and 3,098 called pitches, 91.4% of their calls matched the measured strike zone, about 13.2 missed calls per game. On close pitches near the edge of the zone they were right 68.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427139": {
+   "text": "Doug Eddings ranked 77 of 90 umpires by accuracy in 2022. Across 27 games and 4,210 called pitches, 91.4% of their calls matched the measured strike zone, about 13.4 missed calls per game. On close pitches near the edge of the zone they were right 69.0% of the time. Their zone leaned toward pitchers, with 1.8 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 3.0 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427113": {
+   "text": "Laz Diaz ranked 78 of 90 umpires by accuracy in 2022. Across 31 games and 4,596 called pitches, 91.3% of their calls matched the measured strike zone, about 12.9 missed calls per game. On close pitches near the edge of the zone they were right 69.6% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 2.8 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427292": {
+   "text": "Ron Kulpa ranked 79 of 90 umpires by accuracy in 2022. Across 20 games and 3,128 called pitches, 91.3% of their calls matched the measured strike zone, about 13.7 missed calls per game. On close pitches near the edge of the zone they were right 68.0% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427339": {
+   "text": "Jerry Meals ranked 80 of 90 umpires by accuracy in 2022. Across 27 games and 4,071 called pitches, 91.3% of their calls matched the measured strike zone, about 13.2 missed calls per game. On close pitches near the edge of the zone they were right 68.5% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "623946": {
+   "text": "Malachi Moore ranked 81 of 90 umpires by accuracy in 2022. Across 25 games and 3,663 called pitches, 91.2% of their calls matched the measured strike zone, about 12.9 missed calls per game. On close pitches near the edge of the zone they were right 69.1% of the time. Their zone leaned toward pitchers, with 1.6 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 2.3 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427224": {
+   "text": "Ed Hickox ranked 82 of 90 umpires by accuracy in 2022. Across 18 games and 2,852 called pitches, 91.2% of their calls matched the measured strike zone, about 13.9 missed calls per game. On close pitches near the edge of the zone they were right 71.4% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427164": {
+   "text": "Andy Fletcher ranked 83 of 90 umpires by accuracy in 2022. Across 30 games and 4,283 called pitches, 91.1% of their calls matched the measured strike zone, about 12.7 missed calls per game. On close pitches near the edge of the zone they were right 65.7% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427299": {
+   "text": "Jerry Layne ranked 84 of 90 umpires by accuracy in 2022. Across 18 games and 2,832 called pitches, 91.0% of their calls matched the measured strike zone, about 14.1 missed calls per game. On close pitches near the edge of the zone they were right 67.9% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427184": {
+   "text": "Greg Gibson ranked 85 of 90 umpires by accuracy in 2022. Across 10 games and 1,425 called pitches, 91.0% of their calls matched the measured strike zone, about 12.8 missed calls per game. On close pitches near the edge of the zone they were right 71.3% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427206": {
+   "text": "Tom Hallion ranked 86 of 90 umpires by accuracy in 2022. Across 10 games and 1,568 called pitches, 90.8% of their calls matched the measured strike zone, about 14.4 missed calls per game. On close pitches near the edge of the zone they were right 66.9% of the time. Their zone showed no clear lean, with strikes called in line with what was expected.",
+   "source": "llm"
+  },
+  "427019": {
+   "text": "Ted Barrett ranked 87 of 90 umpires by accuracy in 2022. Across 29 games and 4,595 called pitches, 90.8% of their calls matched the measured strike zone, about 14.6 missed calls per game. On close pitches near the edge of the zone they were right 66.3% of the time. Their zone leaned toward pitchers, with 0.9 more strikes per 100 pitches than expected for the same pitches. Additionally, on three-ball counts they called 4.5 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427044": {
+   "text": "CB Bucknor ranked 88 of 90 umpires by accuracy in 2022. Across 30 games and 4,371 called pitches, 90.7% of their calls matched the measured strike zone, about 13.5 missed calls per game. On close pitches near the edge of the zone they were right 68.3% of the time. Their zone showed no clear lean, with strikes called in line with what was expected. Additionally, on three-ball counts they called 1.9 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427128": {
+   "text": "Rob Drake ranked 89 of 90 umpires by accuracy in 2022. Across 21 games and 3,171 called pitches, 90.5% of their calls matched the measured strike zone, about 14.3 missed calls per game. On close pitches near the edge of the zone they were right 66.9% of the time. Their zone was neutral, with strikes called in line with what was expected. They showed a slight bias on two-strike counts, calling 1.6 more strikes per 100 pitches than expected, but a different story on three-ball counts, where they called 1.9 fewer strikes per 100 pitches than expected.",
+   "source": "llm"
+  },
+  "427168": {
+   "text": "Marty Foster ranked 90 of 90 umpires by accuracy in 2022. Across 11 games and 1,642 called pitches, 90.3% of their calls matched the measured strike zone, about 14.5 missed calls per game. On close pitches near the edge of the zone they were right 69.3% of the time. Their zone was neutral, with strikes called in line with what was expected. They showed a slight bias on two-strike counts, calling 2.2 more strikes per 100 pitches than expected, and an even greater bias on three-ball counts, calling 5.0 more strikes per 100 pitches than expected.",
+   "source": "llm"
+  }
+ }
+}
