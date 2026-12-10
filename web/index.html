@@ -273,7 +273,7 @@ async function showUmpire(id) {
     const label = document.createElement('div'); label.className = 'eyebrow'; label.textContent = `${rated.season} report card`;
     const text = document.createElement('p'); text.textContent = rated.report_card;
     const src = document.createElement('p'); src.className = 'muted';
-    src.textContent = 'Written by a local AI model from the numbers below; every number is checked against the data.';
+    src.textContent = 'Based on this umpire’s season leaderboard.';
     card.append(label, text, src); box.appendChild(card);
   }
   const note = document.createElement('p'); note.className = 'muted';
