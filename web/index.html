@@ -87,6 +87,7 @@
       <select id="season" aria-label="Season"></select>
       <input type="search" id="search" placeholder="Search umpires" aria-label="Search umpires">
     </div>
+    <div id="boardStatus" role="status"></div>
     <div class="card scroll tall"><table id="board"><thead></thead><tbody></tbody></table></div>
     <div class="card" id="umpire" style="margin-top:20px; display:none"></div>
   </section>
@@ -216,8 +217,24 @@ function drawBoard() {
     COLS.forEach((c) => cell(tr, c.fmt(r), (c.num ? 'num ' : '') + (c.cls ? c.cls(r) : '')));
     tr.onclick = () => showUmpire(r.umpire_id); body.appendChild(tr); });
 }
+let boardRequest = 0, umpireRequest = 0;
 async function loadBoard() {
-  rows = await get(`/api/leaderboard/${$('season').value}`);
+  const request = ++boardRequest;
+  const season = $('season').value;
+  ++umpireRequest;
+  $('umpire').style.display = 'none';
+  rows = [];
+  drawBoard();
+  $('boardStatus').textContent = 'Loading leaderboard…';
+  try {
+    const result = await get(`/api/leaderboard/${season}`);
+    if (request !== boardRequest) return;
+    rows = result;
+    $('boardStatus').textContent = rows.length ? '' : `No umpires listed for ${season}.`;
+  } catch {
+    if (request === boardRequest) $('boardStatus').textContent = `Could not load the ${season} leaderboard.`;
+    return;
+  }
   header($('board'), COLS, (k) => { sortAsc = k === sortKey ? !sortAsc : k === 'rank' || k === 'umpire'; sortKey = k; drawBoard(); });
   drawBoard();
 }
@@ -235,8 +252,19 @@ function lineChart(points, yLabel) {
 }
 
 async function showUmpire(id) {
-  const u = await get(`/api/umpires/${id}`), box = $('umpire');
-  box.style.display = 'block'; box.replaceChildren();
+  const request = ++umpireRequest;
+  const box = $('umpire');
+  box.style.display = 'block';
+  box.textContent = 'Loading umpire history…';
+  let u;
+  try {
+    u = await get(`/api/umpires/${id}`);
+  } catch {
+    if (request === umpireRequest) box.textContent = 'Could not load this umpire’s history.';
+    return;
+  }
+  if (request !== umpireRequest) return;
+  box.replaceChildren();
   const h = document.createElement('h2'); h.textContent = u.umpire; box.appendChild(h);
   const season = +$('season').value, rated = u.history.find((s) => s.season === season && s.report_card)
     || u.history.slice().reverse().find((s) => s.report_card);
@@ -305,12 +333,18 @@ async function loadFraming() {
 }
 
 // ---------------- challenge advisor
+let advisorRequest = 0;
 async function advise() {
+  const request = ++advisorRequest;
+  $('prob').textContent = '–';
+  $('league').textContent = '';
+  $('rec').textContent = 'Updating estimate…';
   const q = new URLSearchParams({ call: $('call').value, region: $('region').value, balls: $('balls').value,
     strikes: $('strikes').value, pitch: $('pitch').value });
   if ($('ump').value) q.set('umpire_id', $('ump').value);
   try {
     const r = await get(`/api/challenge/predict?${q}`);
+    if (request !== advisorRequest) return;
     $('prob').textContent = pct(r.probability, 0);
     $('rec').innerHTML = '';
     const pill = document.createElement('span'); pill.className = 'pill ' + (r.compared === 'better' ? 'yes' : r.compared === 'worse' ? 'no' : '');
@@ -318,7 +352,9 @@ async function advise() {
     const stakes = ($('call').value === 'strike' && $('strikes').value === '2') ? ' A wrong strike three ends the at-bat, so this one matters more.'
       : ($('call').value === 'ball' && $('balls').value === '3') ? ' A wrong ball four is a free walk, so this one matters more.' : '';
     $('league').textContent = `A typical close 2026 call was wrong ${pct(r.wrong_rate)} of the time, yet players won ${pct(r.challenge_win_rate)} of their challenges: these clues only nudge the odds, and what the player saw matters most.${stakes}`;
-  } catch { $('prob').textContent = '–'; $('rec').textContent = 'Advisor not available yet (run python -m analysis.challenge_advisor).'; }
+  } catch {
+    if (request === advisorRequest) $('rec').textContent = 'Could not load this challenge estimate.';
+  }
 }
 async function loadAdvisorUmpires() {
   try {
