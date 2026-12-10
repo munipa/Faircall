@@ -129,7 +129,8 @@ def check(text: str, fact_list: list[str]) -> list[str]:
     if stray:
         problems.append(f"numbers not in the facts: {', '.join(stray)}")
     name = fact_list[0].split(": ", 1)[1]
-    if name.split()[-1] not in text:
+    last_name = re.escape(name.split()[-1])
+    if not re.search(rf"(?<!\w){last_name}(?!\w)", text):
         problems.append("umpire not named")
     if re.search(r"\b(he|she|him|her|his|hers)\b", text, re.IGNORECASE):
         problems.append("gendered pronoun")

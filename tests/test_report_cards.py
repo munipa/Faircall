@@ -32,6 +32,12 @@ def test_check_accepts_a_faithful_card_and_flags_problems():
     assert any("opinion" in p for p in check(GOOD.replace("ranked", "had an impressive season, ranked"), f))
 
 
+def test_check_requires_a_whole_surname():
+    f = facts({**ROW, "umpire": "Pat Bell"}, 84, 2025)
+    assert "umpire not named" in check(GOOD.replace("Pat Example", "Sam Bellinger"), f)
+    assert check(GOOD.replace("Pat Example", "Bell"), f) == []
+
+
 def test_clean_strips_a_heading():
     f = facts(ROW, 84, 2025)
     assert clean("Report card: Pat Example, 2025 Pat Example ranked 3 of 84.", f) == "Pat Example ranked 3 of 84."
