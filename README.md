@@ -144,6 +144,8 @@ uvicorn api.main:app --reload
 ```
 and open http://127.0.0.1:8000
 
+Use **Compare umpires** to compare two umpires from the selected leaderboard season across six workload and calling metrics, then inspect accuracy gaps across all seasons either umpire worked. Percentage gaps are shown in percentage points.
+
 ## Status
 Data for 2021-2026, baseline model, umpire leaderboards for every season, 2026 ABS challenges and multi-season trends done. Bias breakdowns, challenge advisor, LLM report cards (local model via Ollama) and the website done. PyTorch comparison next.
 

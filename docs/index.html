@@ -34,6 +34,8 @@
   .fig { margin:16px 0 0; }
   .fig img { width:100%; height:auto; display:block; border-radius:8px; }
   .fig figcaption { margin-top:10px; }
+  #compare caption { text-align:left; font-weight:600; padding-bottom:10px; }
+  #compare th, #compare tbody tr:hover { cursor:default; }
   table { width:100%; border-collapse:collapse; font-size:15px; }
   th { background:var(--navy); color:var(--cream); text-align:left; padding:8px 10px; cursor:pointer; white-space:nowrap; }
   th.num, td.num { text-align:right; }
@@ -61,7 +63,7 @@
     <h1>FairCall</h1>
     <div class="tag">How accurate are umpires, where do they lean, and when is a challenge worth it?</div>
     <div class="stats" id="stats"></div>
-    <nav><a href="#findings">Findings</a><a href="#leaderboard">Leaderboard</a><a href="#trends">Trends</a><a href="#framing">Catcher framing</a><a href="#advisor">Challenge advisor</a></nav>
+    <nav><a href="#findings">Findings</a><a href="#leaderboard">Leaderboard</a><a href="#compare">Compare umpires</a><a href="#trends">Trends</a><a href="#framing">Catcher framing</a><a href="#advisor">Challenge advisor</a></nav>
   </div>
 </header>
 
@@ -90,6 +92,18 @@
     <div id="boardStatus" role="status"></div>
     <div class="card scroll tall"><table id="board"><thead></thead><tbody></tbody></table></div>
     <div class="card" id="umpire" style="margin-top:20px; display:none"></div>
+  </section>
+
+  <section id="compare">
+    <h2>Compare umpires <span id="compareYear"></span></h2>
+    <p class="muted">Choose two umpires from the <a href="#leaderboard">leaderboard season</a>. The gap is the first umpire’s value minus the second’s.</p>
+    <div class="controls">
+      <div><label for="compareA">First umpire</label><select id="compareA" disabled></select></div>
+      <div><label for="compareB">Second umpire</label><select id="compareB" disabled></select></div>
+    </div>
+    <p id="compareStatus" role="status"></p>
+    <div class="card scroll" id="compareMetrics" hidden></div>
+    <div class="card scroll" id="compareHistory" style="margin-top:12px" hidden></div>
   </section>
 
   <section id="trends">
@@ -225,12 +239,14 @@ async function loadBoard() {
   ++umpireRequest;
   $('umpire').style.display = 'none';
   rows = [];
+  setComparisonRoster(rows, season);
   drawBoard();
   $('boardStatus').textContent = 'Loading leaderboard…';
   try {
     const result = await get(`/api/leaderboard/${season}`);
     if (request !== boardRequest) return;
     rows = result;
+    setComparisonRoster(rows, season);
     $('boardStatus').textContent = rows.length ? '' : `No umpires listed for ${season}.`;
   } catch {
     if (request === boardRequest) $('boardStatus').textContent = `Could not load the ${season} leaderboard.`;
@@ -238,6 +254,89 @@ async function loadBoard() {
   }
   header($('board'), COLS, (k) => { sortAsc = k === sortKey ? !sortAsc : k === 'rank' || k === 'umpire'; sortKey = k; drawBoard(); });
   drawBoard();
+}
+
+// ---------------- umpire comparison
+let comparisonRequest = 0;
+function setComparisonRoster(roster, season) {
+  ++comparisonRequest;
+  $('compareYear').textContent = season;
+  const sorted = [...roster].sort((a, b) => a.umpire.localeCompare(b.umpire));
+  for (const id of ['compareA', 'compareB']) {
+    const select = $(id);
+    select.replaceChildren(new Option('Choose an umpire', ''));
+    for (const row of sorted) select.add(new Option(row.umpire, row.umpire_id));
+    select.disabled = sorted.length < 2;
+    select.onchange = compareUmpires;
+  }
+  $('compareMetrics').hidden = $('compareHistory').hidden = true;
+  $('compareStatus').textContent = sorted.length === 1 ? 'This season has only one rated umpire.' : '';
+}
+
+function comparisonTable(container, caption, columns, records) {
+  const table = document.createElement('table');
+  table.createCaption().textContent = caption;
+  const heading = table.createTHead().insertRow();
+  for (const column of columns) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = column;
+    heading.appendChild(th);
+  }
+  const body = table.createTBody();
+  for (const values of records) {
+    const row = body.insertRow();
+    for (const value of values) cell(row, value);
+  }
+  container.replaceChildren(table);
+  container.hidden = false;
+}
+
+async function compareUmpires() {
+  const request = ++comparisonRequest;
+  const selected = ['compareA', 'compareB'].map(id => $(id).value);
+  const [a, b] = selected.map(id => rows.find(row => String(row.umpire_id) === id));
+  const status = $('compareStatus');
+  $('compareMetrics').hidden = $('compareHistory').hidden = true;
+  if (!a || !b || a === b) {
+    status.textContent = a && b ? 'Choose two different umpires.' : 'Select both umpires to compare.';
+    return;
+  }
+  const count = value => value.toLocaleString();
+  const decimal = value => value.toFixed(1);
+  const metrics = [
+    ['Games', 'games', count, 1, 0, ''],
+    ['Taken pitches', 'pitches', count, 1, 0, ''],
+    ['Accuracy', 'accuracy', pct, 100, 1, ' pp'],
+    ['Accuracy on close pitches', 'close_accuracy', pct, 100, 1, ' pp'],
+    ['Missed calls per game', 'missed_per_game', decimal, 1, 1, ''],
+    ['Extra strikes per 100', 'extra_strikes_per_100', sgn, 1, 2, '']
+  ];
+  const gap = (x, y, scale, digits, unit) => {
+    if (x == null || y == null) return '–';
+    const difference = Number(((x - y) * scale).toFixed(digits));
+    return (difference > 0 ? '+' : '') + difference.toFixed(digits) + unit;
+  };
+  const values = metrics.map(([label, key, format, scale, digits, unit]) =>
+    [label, a[key] == null ? '–' : format(a[key]), b[key] == null ? '–' : format(b[key]),
+     gap(a[key], b[key], scale, digits, unit)]);
+  const columns = [a.umpire, b.umpire, 'Gap'];
+  comparisonTable($('compareMetrics'), 'Season totals and rates (pp = percentage points)',
+    ['Metric', ...columns], values);
+
+  status.textContent = 'Loading accuracy history…';
+  try {
+    const histories = await Promise.all(selected.map(id => get('/api/umpires/' + id)));
+    if (request !== comparisonRequest) return;
+    const [left, right] = histories.map(u => new Map(u.history.map(row => [row.season, row.accuracy])));
+    const years = [...new Set([...left.keys(), ...right.keys()])].sort((x, y) => y - x);
+    comparisonTable($('compareHistory'), 'Accuracy by season · 2026 uses original calls before ABS challenges',
+      ['Season', ...columns], years.map(year => [year, pct(left.get(year)), pct(right.get(year)),
+        gap(left.get(year), right.get(year), 100, 1, ' pp')]));
+    status.textContent = '';
+  } catch {
+    if (request === comparisonRequest) status.textContent = 'Season comparison is available. Accuracy history could not be loaded.';
+  }
 }
 
 function lineChart(points, yLabel) {
