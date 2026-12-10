@@ -91,3 +91,23 @@ def test_2026_cards_always_carry_the_abs_note():
     card = write_card(ROW, 84, 2026, lambda prompt: GOOD.replace("2025", "2026"))
     assert card["source"] == "llm" and card["text"].endswith(ABS_NOTE)
     assert template(ROW, 84, 2026).endswith(ABS_NOTE) and ABS_NOTE not in template(ROW, 84, 2025)
+
+def test_failed_checkpoint_keeps_previous_report(reports, monkeypatch):
+    from pathlib import Path
+
+    out = run(2025, use_llm=False, limit=1)
+    previous = out.read_bytes()
+    def interrupt_write(self, *args, **kwargs):
+        self.write_bytes(b"{")
+        raise OSError("disk full")
+
+    monkeypatch.setattr(Path, "write_text", interrupt_write)
+    with pytest.raises(OSError, match="disk full"):
+        run(2025, use_llm=False)
+    assert out.read_bytes() == previous
+
+
+def test_negative_limit_rejected_before_writing(reports):
+    with pytest.raises(ValueError, match="nonnegative"):
+        run(2025, use_llm=False, limit=-1)
+    assert not (reports / "report_cards_2025.json").exists()

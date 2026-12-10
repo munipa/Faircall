@@ -26,6 +26,7 @@ import json
 import os
 import re
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL = "llama3:instruct"
@@ -213,8 +214,20 @@ def write_card(row: dict, n_umpires: int, season: int, generate=None) -> dict:
     return {"text": template(row, n_umpires, season), "source": "template"}
 
 
+def _save_cards(path: Path, season: int, model: str, cards: dict) -> None:
+    # Stage the snapshot on the same filesystem so readers see a complete JSON file.
+    with TemporaryDirectory(dir=path.parent) as directory:
+        staged = Path(directory) / path.name
+        staged.write_text(json.dumps({"season": season, "model": model, "cards": cards}, indent=1))
+        if path.exists():
+            staged.chmod(path.stat().st_mode)
+        staged.replace(path)
+
+
 def run(season: int, model: str = DEFAULT_MODEL, host: str = DEFAULT_HOST, use_llm: bool = True,
         force: bool = False, limit: int | None = None, generate=None) -> Path:
+    if limit is not None and limit < 0:
+        raise ValueError("limit must be nonnegative")
     import pandas as pd
 
     board_path = reports_dir() / f"umpire_leaderboard_{season}.csv"
@@ -240,9 +253,9 @@ def run(season: int, model: str = DEFAULT_MODEL, host: str = DEFAULT_HOST, use_l
         cards[str(int(row["umpire_id"]))] = card
         flag = "" if card["source"] == ("llm" if use_llm else "template") else "  (template fallback)"
         print(f"  [{i}/{len(todo)}] {row['umpire']}{flag}")
-        out_path.write_text(json.dumps({"season": season, "model": source, "cards": cards}, indent=1))
+        _save_cards(out_path, season, source, cards)
     if not todo:
-        out_path.write_text(json.dumps({"season": season, "model": source, "cards": cards}, indent=1))
+        _save_cards(out_path, season, source, cards)
     fallbacks = sum(c["source"] == "template" for c in cards.values()) if use_llm else 0
     print(f"  saved {len(cards)} cards -> {out_path.name}" + (f" ({fallbacks} template fallbacks)" if use_llm else ""))
     return out_path
@@ -259,6 +272,8 @@ def main() -> None:
     p.add_argument("--force", action="store_true", help="rewrite existing cards")
     p.add_argument("--limit", type=int, help="write at most this many new cards")
     a = p.parse_args()
+    if a.limit is not None and a.limit < 0:
+        p.error("--limit must be nonnegative")
     host = a.host if a.host.startswith("http") else f"http://{a.host}"
     seasons = [a.season] if a.season else sorted(
         int(m.group(1)) for f in reports_dir().glob("umpire_leaderboard_*.csv")
