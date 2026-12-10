@@ -34,6 +34,8 @@
   .fig { margin:16px 0 0; }
   .fig img { width:100%; height:auto; display:block; border-radius:8px; }
   .fig figcaption { margin-top:10px; }
+  #compare caption { text-align:left; font-weight:600; padding-bottom:10px; }
+  #compare th, #compare tbody tr:hover { cursor:default; }
   table { width:100%; border-collapse:collapse; font-size:15px; }
   th { background:var(--navy); color:var(--cream); text-align:left; padding:8px 10px; cursor:pointer; white-space:nowrap; }
   th.num, td.num { text-align:right; }
@@ -61,7 +63,7 @@
     <h1>FairCall</h1>
     <div class="tag">How accurate are umpires, where do they lean, and when is a challenge worth it?</div>
     <div class="stats" id="stats"></div>
-    <nav><a href="#findings">Findings</a><a href="#leaderboard">Leaderboard</a><a href="#trends">Trends</a><a href="#framing">Catcher framing</a><a href="#advisor">Challenge advisor</a></nav>
+    <nav><a href="#findings">Findings</a><a href="#leaderboard">Leaderboard</a><a href="#compare">Compare umpires</a><a href="#trends">Trends</a><a href="#framing">Catcher framing</a><a href="#advisor">Challenge advisor</a></nav>
   </div>
 </header>
 
@@ -87,8 +89,21 @@
       <select id="season" aria-label="Season"></select>
       <input type="search" id="search" placeholder="Search umpires" aria-label="Search umpires">
     </div>
+    <div id="boardStatus" role="status"></div>
     <div class="card scroll tall"><table id="board"><thead></thead><tbody></tbody></table></div>
     <div class="card" id="umpire" style="margin-top:20px; display:none"></div>
+  </section>
+
+  <section id="compare">
+    <h2>Compare umpires <span id="compareYear"></span></h2>
+    <p class="muted">Choose two umpires from the <a href="#leaderboard">leaderboard season</a>. The gap is the first umpire’s value minus the second’s.</p>
+    <div class="controls">
+      <div><label for="compareA">First umpire</label><select id="compareA" disabled></select></div>
+      <div><label for="compareB">Second umpire</label><select id="compareB" disabled></select></div>
+    </div>
+    <p id="compareStatus" role="status"></p>
+    <div class="card scroll" id="compareMetrics" hidden></div>
+    <div class="card scroll" id="compareHistory" style="margin-top:12px" hidden></div>
   </section>
 
   <section id="trends">
@@ -138,7 +153,15 @@ const sgn = (x) => x == null ? '–' : (x >= 0 ? '+' : '') + x.toFixed(2);
 const STATIC = window.FAIRCALL_STATIC === true;
 const cache = {};
 async function fetchJson(url) {
-  if (!(url in cache)) cache[url] = fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
+  if (!(url in cache)) {
+    cache[url] = fetch(url).then((r) => {
+      if (!r.ok) throw new Error(url);
+      return r.json();
+    }).catch((error) => {
+      delete cache[url];
+      throw error;
+    });
+  }
   return cache[url];
 }
 // Mirrors analysis/challenge_advisor.py features().
@@ -198,16 +221,122 @@ const COLS = [
 function drawBoard() {
   const q = $('search').value.toLowerCase();
   const list = rows.filter((r) => r.umpire.toLowerCase().includes(q))
-    .sort((a, b) => (a[sortKey] > b[sortKey] ? 1 : -1) * (sortAsc ? 1 : -1));
+    .sort((a, b) => {
+      const left = a[sortKey], right = b[sortKey];
+      if (left == null || right == null) return Number(left == null) - Number(right == null);
+      if (left === right) return 0;
+      return (left > right ? 1 : -1) * (sortAsc ? 1 : -1);
+    });
   const body = $('board').tBodies[0]; body.replaceChildren();
   list.forEach((r) => { const tr = document.createElement('tr');
     COLS.forEach((c) => cell(tr, c.fmt(r), (c.num ? 'num ' : '') + (c.cls ? c.cls(r) : '')));
     tr.onclick = () => showUmpire(r.umpire_id); body.appendChild(tr); });
 }
+let boardRequest = 0, umpireRequest = 0;
 async function loadBoard() {
-  rows = await get(`/api/leaderboard/${$('season').value}`);
+  const request = ++boardRequest;
+  const season = $('season').value;
+  ++umpireRequest;
+  $('umpire').style.display = 'none';
+  rows = [];
+  setComparisonRoster(rows, season);
+  drawBoard();
+  $('boardStatus').textContent = 'Loading leaderboard…';
+  try {
+    const result = await get(`/api/leaderboard/${season}`);
+    if (request !== boardRequest) return;
+    rows = result;
+    setComparisonRoster(rows, season);
+    $('boardStatus').textContent = rows.length ? '' : `No umpires listed for ${season}.`;
+  } catch {
+    if (request === boardRequest) $('boardStatus').textContent = `Could not load the ${season} leaderboard.`;
+    return;
+  }
   header($('board'), COLS, (k) => { sortAsc = k === sortKey ? !sortAsc : k === 'rank' || k === 'umpire'; sortKey = k; drawBoard(); });
   drawBoard();
+}
+
+// ---------------- umpire comparison
+let comparisonRequest = 0;
+function setComparisonRoster(roster, season) {
+  ++comparisonRequest;
+  $('compareYear').textContent = season;
+  const sorted = [...roster].sort((a, b) => a.umpire.localeCompare(b.umpire));
+  for (const id of ['compareA', 'compareB']) {
+    const select = $(id);
+    select.replaceChildren(new Option('Choose an umpire', ''));
+    for (const row of sorted) select.add(new Option(row.umpire, row.umpire_id));
+    select.disabled = sorted.length < 2;
+    select.onchange = compareUmpires;
+  }
+  $('compareMetrics').hidden = $('compareHistory').hidden = true;
+  $('compareStatus').textContent = sorted.length === 1 ? 'This season has only one rated umpire.' : '';
+}
+
+function comparisonTable(container, caption, columns, records) {
+  const table = document.createElement('table');
+  table.createCaption().textContent = caption;
+  const heading = table.createTHead().insertRow();
+  for (const column of columns) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = column;
+    heading.appendChild(th);
+  }
+  const body = table.createTBody();
+  for (const values of records) {
+    const row = body.insertRow();
+    for (const value of values) cell(row, value);
+  }
+  container.replaceChildren(table);
+  container.hidden = false;
+}
+
+async function compareUmpires() {
+  const request = ++comparisonRequest;
+  const selected = ['compareA', 'compareB'].map(id => $(id).value);
+  const [a, b] = selected.map(id => rows.find(row => String(row.umpire_id) === id));
+  const status = $('compareStatus');
+  $('compareMetrics').hidden = $('compareHistory').hidden = true;
+  if (!a || !b || a === b) {
+    status.textContent = a && b ? 'Choose two different umpires.' : 'Select both umpires to compare.';
+    return;
+  }
+  const count = value => value.toLocaleString();
+  const decimal = value => value.toFixed(1);
+  const metrics = [
+    ['Games', 'games', count, 1, 0, ''],
+    ['Taken pitches', 'pitches', count, 1, 0, ''],
+    ['Accuracy', 'accuracy', pct, 100, 1, ' pp'],
+    ['Accuracy on close pitches', 'close_accuracy', pct, 100, 1, ' pp'],
+    ['Missed calls per game', 'missed_per_game', decimal, 1, 1, ''],
+    ['Extra strikes per 100', 'extra_strikes_per_100', sgn, 1, 2, '']
+  ];
+  const gap = (x, y, scale, digits, unit) => {
+    if (x == null || y == null) return '–';
+    const difference = Number(((x - y) * scale).toFixed(digits));
+    return (difference > 0 ? '+' : '') + difference.toFixed(digits) + unit;
+  };
+  const values = metrics.map(([label, key, format, scale, digits, unit]) =>
+    [label, a[key] == null ? '–' : format(a[key]), b[key] == null ? '–' : format(b[key]),
+     gap(a[key], b[key], scale, digits, unit)]);
+  const columns = [a.umpire, b.umpire, 'Gap'];
+  comparisonTable($('compareMetrics'), 'Season totals and rates (pp = percentage points)',
+    ['Metric', ...columns], values);
+
+  status.textContent = 'Loading accuracy history…';
+  try {
+    const histories = await Promise.all(selected.map(id => get('/api/umpires/' + id)));
+    if (request !== comparisonRequest) return;
+    const [left, right] = histories.map(u => new Map(u.history.map(row => [row.season, row.accuracy])));
+    const years = [...new Set([...left.keys(), ...right.keys()])].sort((x, y) => y - x);
+    comparisonTable($('compareHistory'), 'Accuracy by season · 2026 uses original calls before ABS challenges',
+      ['Season', ...columns], years.map(year => [year, pct(left.get(year)), pct(right.get(year)),
+        gap(left.get(year), right.get(year), 100, 1, ' pp')]));
+    status.textContent = '';
+  } catch {
+    if (request === comparisonRequest) status.textContent = 'Season comparison is available. Accuracy history could not be loaded.';
+  }
 }
 
 function lineChart(points, yLabel) {
@@ -223,8 +352,19 @@ function lineChart(points, yLabel) {
 }
 
 async function showUmpire(id) {
-  const u = await get(`/api/umpires/${id}`), box = $('umpire');
-  box.style.display = 'block'; box.replaceChildren();
+  const request = ++umpireRequest;
+  const box = $('umpire');
+  box.style.display = 'block';
+  box.textContent = 'Loading umpire history…';
+  let u;
+  try {
+    u = await get(`/api/umpires/${id}`);
+  } catch {
+    if (request === umpireRequest) box.textContent = 'Could not load this umpire’s history.';
+    return;
+  }
+  if (request !== umpireRequest) return;
+  box.replaceChildren();
   const h = document.createElement('h2'); h.textContent = u.umpire; box.appendChild(h);
   const season = +$('season').value, rated = u.history.find((s) => s.season === season && s.report_card)
     || u.history.slice().reverse().find((s) => s.report_card);
@@ -233,7 +373,7 @@ async function showUmpire(id) {
     const label = document.createElement('div'); label.className = 'eyebrow'; label.textContent = `${rated.season} report card`;
     const text = document.createElement('p'); text.textContent = rated.report_card;
     const src = document.createElement('p'); src.className = 'muted';
-    src.textContent = 'Written by a local AI model from the numbers below; every number is checked against the data.';
+    src.textContent = 'Based on this umpire’s season leaderboard.';
     card.append(label, text, src); box.appendChild(card);
   }
   const note = document.createElement('p'); note.className = 'muted';
@@ -274,26 +414,37 @@ async function loadTrends() {
   } catch { $('trendChart').textContent = 'Trends not available yet (run python -m analysis.trends).'; }
 }
 
+let framingRequest = 0;
 async function loadFraming() {
+  const request = ++framingRequest;
   const season = $('framingSeason').value;
   $('framingYear').textContent = season;
   const body = $('frameTable').tBodies[0]; body.replaceChildren();
   header($('frameTable'), [{ label: 'Catcher' }, { label: 'Pitches', num: true }, { label: 'Extra strikes / 100 (95% CI)', num: true }, { label: 'Lean' }]);
   try {
     const f = await get(`/api/framing/${season}`);
-    [...f.slice(0, 8), ...f.slice(-5)].forEach((c) => { const tr = document.createElement('tr');
+    if (request !== framingRequest) return;
+    f.filter((_, i) => i < 8 || i >= f.length - 5).forEach((c) => { const tr = document.createElement('tr');
       [c.catcher, c.pitches.toLocaleString(), `${sgn(c.extra_per_100)} (${sgn(c.low)} to ${sgn(c.high)})`, c.clear].forEach((v, i) => cell(tr, v, i === 1 || i === 2 ? 'num' : ''));
       body.appendChild(tr); });
-  } catch { const tr = document.createElement('tr'); cell(tr, `No framing report for ${season} yet (run python -m analysis.bias --season ${season}).`); body.appendChild(tr); }
+  } catch {
+    if (request !== framingRequest) return;
+    const tr = document.createElement('tr'); cell(tr, `No framing report for ${season} yet (run python -m analysis.bias --season ${season}).`); body.appendChild(tr); }
 }
 
 // ---------------- challenge advisor
+let advisorRequest = 0;
 async function advise() {
+  const request = ++advisorRequest;
+  $('prob').textContent = '–';
+  $('league').textContent = '';
+  $('rec').textContent = 'Updating estimate…';
   const q = new URLSearchParams({ call: $('call').value, region: $('region').value, balls: $('balls').value,
     strikes: $('strikes').value, pitch: $('pitch').value });
   if ($('ump').value) q.set('umpire_id', $('ump').value);
   try {
     const r = await get(`/api/challenge/predict?${q}`);
+    if (request !== advisorRequest) return;
     $('prob').textContent = pct(r.probability, 0);
     $('rec').innerHTML = '';
     const pill = document.createElement('span'); pill.className = 'pill ' + (r.compared === 'better' ? 'yes' : r.compared === 'worse' ? 'no' : '');
@@ -301,7 +452,9 @@ async function advise() {
     const stakes = ($('call').value === 'strike' && $('strikes').value === '2') ? ' A wrong strike three ends the at-bat, so this one matters more.'
       : ($('call').value === 'ball' && $('balls').value === '3') ? ' A wrong ball four is a free walk, so this one matters more.' : '';
     $('league').textContent = `A typical close 2026 call was wrong ${pct(r.wrong_rate)} of the time, yet players won ${pct(r.challenge_win_rate)} of their challenges: these clues only nudge the odds, and what the player saw matters most.${stakes}`;
-  } catch { $('prob').textContent = '–'; $('rec').textContent = 'Advisor not available yet (run python -m analysis.challenge_advisor).'; }
+  } catch {
+    if (request === advisorRequest) $('rec').textContent = 'Could not load this challenge estimate.';
+  }
 }
 async function loadAdvisorUmpires() {
   try {
