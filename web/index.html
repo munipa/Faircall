@@ -137,7 +137,15 @@ const sgn = (x) => x == null ? '–' : (x >= 0 ? '+' : '') + x.toFixed(2);
 const STATIC = window.FAIRCALL_STATIC === true;
 const cache = {};
 async function fetchJson(url) {
-  if (!(url in cache)) cache[url] = fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.json(); });
+  if (!(url in cache)) {
+    cache[url] = fetch(url).then((r) => {
+      if (!r.ok) throw new Error(url);
+      return r.json();
+    }).catch((error) => {
+      delete cache[url];
+      throw error;
+    });
+  }
   return cache[url];
 }
 // Mirrors analysis/challenge_advisor.py features().
@@ -197,7 +205,12 @@ const COLS = [
 function drawBoard() {
   const q = $('search').value.toLowerCase();
   const list = rows.filter((r) => r.umpire.toLowerCase().includes(q))
-    .sort((a, b) => (a[sortKey] > b[sortKey] ? 1 : -1) * (sortAsc ? 1 : -1));
+    .sort((a, b) => {
+      const left = a[sortKey], right = b[sortKey];
+      if (left == null || right == null) return Number(left == null) - Number(right == null);
+      if (left === right) return 0;
+      return (left > right ? 1 : -1) * (sortAsc ? 1 : -1);
+    });
   const body = $('board').tBodies[0]; body.replaceChildren();
   list.forEach((r) => { const tr = document.createElement('tr');
     COLS.forEach((c) => cell(tr, c.fmt(r), (c.num ? 'num ' : '') + (c.cls ? c.cls(r) : '')));
@@ -273,17 +286,22 @@ async function loadTrends() {
   } catch { $('trendChart').textContent = 'Trends not available yet (run python -m analysis.trends).'; }
 }
 
+let framingRequest = 0;
 async function loadFraming() {
+  const request = ++framingRequest;
   const season = $('framingSeason').value;
   $('framingYear').textContent = season;
   const body = $('frameTable').tBodies[0]; body.replaceChildren();
   header($('frameTable'), [{ label: 'Catcher' }, { label: 'Pitches', num: true }, { label: 'Extra strikes / 100 (95% CI)', num: true }, { label: 'Lean' }]);
   try {
     const f = await get(`/api/framing/${season}`);
-    [...f.slice(0, 8), ...f.slice(-5)].forEach((c) => { const tr = document.createElement('tr');
+    if (request !== framingRequest) return;
+    f.filter((_, i) => i < 8 || i >= f.length - 5).forEach((c) => { const tr = document.createElement('tr');
       [c.catcher, c.pitches.toLocaleString(), `${sgn(c.extra_per_100)} (${sgn(c.low)} to ${sgn(c.high)})`, c.clear].forEach((v, i) => cell(tr, v, i === 1 || i === 2 ? 'num' : ''));
       body.appendChild(tr); });
-  } catch { const tr = document.createElement('tr'); cell(tr, `No framing report for ${season} yet (run python -m analysis.bias --season ${season}).`); body.appendChild(tr); }
+  } catch {
+    if (request !== framingRequest) return;
+    const tr = document.createElement('tr'); cell(tr, `No framing report for ${season} yet (run python -m analysis.bias --season ${season}).`); body.appendChild(tr); }
 }
 
 // ---------------- challenge advisor
