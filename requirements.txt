@@ -3,10 +3,9 @@ pandas
 pyarrow
 scikit-learn
 xgboost
-torch
 fastapi
+httpx
 uvicorn
-openai
 requests
 matplotlib
 pytest

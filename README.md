@@ -3,6 +3,8 @@
 Auditing the MLB strike zone with machine learning.
 CPE 595 · Applied Machine Learning · Akhil Munipalli, Hugh O'Donnell, Soham Panigrahi
 
+**Live demo:** https://munipa.github.io/Faircall (static site, no login)
+
 ## Results
 
 **Data.** Taken pitches (called strikes and balls) from Statcast via pybaseball, with each game's home-plate umpire from the MLB Stats API. Seasons 2017–2026 are downloaded (3,501,690 taken pitches); the baseline models below use 2024 and 2025.
@@ -26,35 +28,58 @@ Umpires miss 10+ ball/strike calls per game, and the errors are skewed in predic
 
 1. **Learns the zone**: predicts the probability a pitch is called a strike from location, batter zone, count and pitch traits.
 2. **Isolates bias**: separates systematic bias from noise, with confidence intervals on every metric.
-3. **Explains it**: an LLM turns the metrics into plain-language umpire report cards, game recaps and an ABS challenge advisor.
+3. **Explains it**: a local LLM turns the metrics into plain-language umpire report cards, and a challenge advisor gives the odds that a close call is wrong.
 
 Results are framed as consistency audits, not judgments of individual umpires.
 
 ## Pipeline
-Statcast pitch data → called-strike model → bias and consistency engine → FairCall web app
+Statcast pitch data → called-strike model (XGBoost) → bias and consistency engine → LLM report cards → FairCall web app
 
 ## Repo layout
 | Folder | Purpose |
 |---|---|
 | `pipeline/` | Ingest and clean Statcast, umpire and ABS data |
-| `models/` | Called-strike models (logistic regression, XGBoost, PyTorch) |
+| `models/` | Called-strike models (zone rule, logistic regression, XGBoost) |
 | `analysis/` | Bias and consistency metrics |
 | `api/` | FastAPI backend |
 | `llm/` | Report cards written by a local LLM (Ollama) |
 | `web/` | Single-page web app |
 | `data/` | Raw and processed data (git-ignored) |
-| `docs/` | AI dev log and reports |
+| `docs/` | Static website (GitHub Pages) and AI dev log |
+| `reports/` | Generated results: leaderboards, bias, trends, figures, report cards |
+| `scripts/` | Builds the static website from the reports |
 | `tests/` | Tests |
 
 ## Tech stack
-pybaseball, MLB Stats API, scikit-learn, XGBoost, PyTorch, Ollama (local LLM), FastAPI.
+Python, pandas, pybaseball, MLB Stats API, scikit-learn, XGBoost, matplotlib, Ollama with Llama 3 (local LLM), FastAPI, pytest.
 
 ## Setup
+Requires Python 3.10 or newer.
 ```bash
+git clone https://github.com/munipa/Faircall.git && cd Faircall
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+python -m pytest -q            # 56 tests, all on synthetic data
 ```
-Put API keys in a `.env` file (git-ignored). Never commit them.
+No API keys are needed. Ollama is only needed to regenerate report cards (see Report cards).
+
+## Usage guide
+**Just want to look?** Open the live demo above, or run the app locally (see App). The
+finished reports are committed, so the website works without downloading any data.
+
+**Reproduce everything from scratch** (downloads take a while; run per season):
+```bash
+python -m pipeline.ingest --season 2025          # Statcast taken pitches
+python -m pipeline.umpires --season 2025         # home-plate umpires
+python -m pipeline.abs --season 2026             # 2026 only: ABS challenges
+python -m analysis.umpire_stats --season 2025    # leaderboard
+python -m analysis.bias --season 2025            # bias breakdowns and catcher framing
+python -m analysis.trends                        # all seasons
+python -m analysis.challenge_advisor --season 2026
+python -m llm.report_cards --season 2025         # needs Ollama
+python -m scripts.build_site                     # rebuild the static site in docs/
+```
+Each step is described below.
 
 ## Baseline model
 Train on 2024 and test on 2025 (download both seasons with `pipeline.ingest` first):
@@ -147,7 +172,20 @@ and open http://127.0.0.1:8000
 Use **Compare umpires** to compare two umpires from the selected leaderboard season across six workload and calling metrics, then inspect accuracy gaps across all seasons either umpire worked. Percentage gaps are shown in percentage points.
 
 ## Status
-Data for 2021-2026, baseline model, umpire leaderboards for every season, 2026 ABS challenges and multi-season trends done. Bias breakdowns, challenge advisor, LLM report cards (local model via Ollama) and the website done. PyTorch comparison next.
+Done: data for 2017–2026 (3,501,690 taken pitches), baseline models, umpire leaderboards, bias
+breakdowns and catcher framing for every season, 2026 ABS challenges, multi-season trends,
+challenge advisor, LLM report cards for every umpire and season, umpire comparison and the website.
+
+Next: compare a PyTorch model with XGBoost, and add LLM-written game recaps.
 
 ## AI tool usage
-Logged in [`docs/AI_DEV_LOG.md`](docs/AI_DEV_LOG.md).
+- **Claude Code and Claude** (Anthropic): project plan and repo scaffold; data pipeline, models,
+  leaderboard, ABS parser, bias engine, challenge advisor, API and website, each tested on
+  synthetic data before running on real seasons.
+- **OpenAI Codex**: report-card checkpointing and input checks, and the umpire comparison view.
+- **Llama 3 via Ollama** (inside the product): writes the umpire report cards; every number is
+  checked against the data.
+
+The team reviewed all AI-written code. For example, we caught that the first challenge advisor
+used exact pitch location, which a player can't know, and had it rebuilt. Every prompt and
+outcome is logged in [`docs/AI_DEV_LOG.md`](docs/AI_DEV_LOG.md).
